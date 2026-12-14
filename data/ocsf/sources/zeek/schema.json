@@ -1,0 +1,119 @@
+{
+  "dataset": "zeek",
+  "format": "CSV projection of conn.log",
+  "version": "Zeek 9.0.0 documentation",
+  "fields": [
+    {
+      "name": "ts",
+      "datatype": "time",
+      "description": "Time of the first packet.",
+      "unit": "epoch seconds",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "uid",
+      "datatype": "string",
+      "description": "Unique identifier of the connection.",
+      "unit": "identifier",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "id.orig_h",
+      "datatype": "addr",
+      "description": "Originator IP address in the connection endpoint tuple.",
+      "unit": "IP address",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "id.orig_p",
+      "datatype": "port",
+      "description": "Originator transport port in the connection endpoint tuple.",
+      "unit": "port",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "id.resp_h",
+      "datatype": "addr",
+      "description": "Responder IP address in the connection endpoint tuple.",
+      "unit": "IP address",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "id.resp_p",
+      "datatype": "port",
+      "description": "Responder transport port in the connection endpoint tuple.",
+      "unit": "port",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "proto",
+      "datatype": "transport_proto",
+      "description": "Transport-layer protocol of the connection.",
+      "unit": "IANA protocol name",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "service",
+      "datatype": "string",
+      "description": "Comma-separated confirmed application protocols; a minus prefix marks dropped services.",
+      "unit": "protocol names",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "duration",
+      "datatype": "interval",
+      "description": "Duration of the connection, excluding trailing nonproductive TCP packets after a direction closes.",
+      "unit": "seconds",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "orig_bytes",
+      "datatype": "count",
+      "description": "Payload bytes sent by originator; TCP value derives from sequence numbers and may be inaccurate.",
+      "unit": "payload bytes",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "resp_bytes",
+      "datatype": "count",
+      "description": "Payload bytes sent by responder.",
+      "unit": "payload bytes",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "conn_state",
+      "datatype": "string",
+      "description": "Zeek connection-state code such as S0, SF, REJ, RSTO.",
+      "unit": "Zeek enum",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "orig_pkts",
+      "datatype": "count",
+      "description": "Packets sent by originator; present when connection-size analyzer is enabled.",
+      "unit": "packets",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "resp_pkts",
+      "datatype": "count",
+      "description": "Packets sent by responder; present when connection-size analyzer is enabled.",
+      "unit": "packets",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "orig_ip_bytes",
+      "datatype": "count",
+      "description": "IP-level bytes sent by originator, from IP total_length; present when connection-size analyzer enabled.",
+      "unit": "Layer 3 bytes",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    },
+    {
+      "name": "resp_ip_bytes",
+      "datatype": "count",
+      "description": "IP-level bytes sent by responder; present when connection-size analyzer enabled.",
+      "unit": "Layer 3 bytes",
+      "reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html"
+    }
+  ]
+}

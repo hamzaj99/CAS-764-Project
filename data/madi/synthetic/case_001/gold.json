@@ -1,0 +1,18 @@
+{
+  "case_id": "case_001",
+  "compatibility_label": "Direct",
+  "mismatch_type": "unit",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "Source and target descriptions specify the same unit, scope, period and grain.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Total company revenue for fiscal 2013",
+    "Total company revenue for fiscal 2013",
+    "source columns: company, sales_figure"
+  ],
+  "gold_target_omission_reason": null
+}

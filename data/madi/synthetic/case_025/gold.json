@@ -1,0 +1,18 @@
+{
+  "case_id": "case_025",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "unit",
+  "source_concept": "company assets",
+  "target_concept": "company assets",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: Export unit note conflicts with dollar-scale stored values.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Export note says assets are in billion USD; sampled values appear to be full-dollar amounts.",
+    "Exact total assets in USD.",
+    "source columns: company, assets"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

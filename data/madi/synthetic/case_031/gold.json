@@ -1,0 +1,18 @@
+{
+  "case_id": "case_031",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "aggregation",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: Segment overlap and allocation rules are unknown.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Reported sales by business segment; shared-service transactions may appear in several segments.",
+    "Total company revenue with each transaction counted once.",
+    "source columns: company, segment_sales"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

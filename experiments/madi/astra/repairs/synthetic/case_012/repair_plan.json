@@ -1,0 +1,27 @@
+{
+  "mapping": {
+    "source_attribute": "sales_amount",
+    "target_attribute": "revenue"
+  },
+  "operations": [
+    {
+      "operation": "scope_filter",
+      "repair_step_index": 0,
+      "column": "market",
+      "operator": "equals",
+      "values": [
+        "Canada"
+      ],
+      "input_column": "sales_amount",
+      "output_column": "revenue",
+      "reason": "Retain the explicitly identified Canada rows and copy sales_amount to revenue. Each market appears once per company, yielding the required company grain.",
+      "evidence_paths": [
+        "source.attribute_metadata",
+        "source.representative_rows",
+        "source.schema_columns",
+        "target.attribute_metadata",
+        "target.schema_columns"
+      ]
+    }
+  ]
+}

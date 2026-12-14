@@ -1,0 +1,30 @@
+{
+  "by_class": {
+    "Direct": {
+      "needs_review": 1,
+      "verified": 7
+    },
+    "Incompatible": {
+      "needs_review": 2,
+      "verified": 7
+    },
+    "Repairable": {
+      "rejected": 1,
+      "verified": 6
+    },
+    "Uncertain": {
+      "needs_review": 1,
+      "verified": 4
+    }
+  },
+  "dataset": "ocsf",
+  "excluded_invalid_outputs": [],
+  "model": "gpt-6-astra",
+  "note": "Development verification only; no gold labels or inference used.",
+  "status_counts": {
+    "needs_review": 4,
+    "rejected": 1,
+    "verified": 24
+  },
+  "total": 29
+}

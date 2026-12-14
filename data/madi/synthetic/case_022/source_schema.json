@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_022",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "year_sales",
+      "datatype": "number",
+      "description": "Fiscal 2013 annual revenue; quarterly source records were discarded.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "coarse aggregate",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

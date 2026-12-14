@@ -1,0 +1,12 @@
+{
+  "source_dataset": "company_profile_extract_007",
+  "target_dataset": "mediated_company_profile",
+  "mappings": [
+    {
+      "source_attribute": "profit_margin",
+      "target_attribute": "margin",
+      "concept": "company margin",
+      "status": "established_concept_correspondence"
+    }
+  ]
+}

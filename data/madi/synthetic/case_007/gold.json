@@ -1,0 +1,18 @@
+{
+  "case_id": "case_007",
+  "compatibility_label": "Direct",
+  "mismatch_type": "unit",
+  "source_concept": "company margin",
+  "target_concept": "company margin",
+  "reason": "Source and target descriptions specify the same unit, scope, period and grain.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Annual gross margin percentage",
+    "Annual gross margin percentage",
+    "source columns: company, profit_margin"
+  ],
+  "gold_target_omission_reason": null
+}

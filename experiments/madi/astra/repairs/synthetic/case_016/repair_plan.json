@@ -1,0 +1,27 @@
+{
+  "mapping": {
+    "source_attribute": "sales",
+    "target_attribute": "revenue"
+  },
+  "operations": [
+    {
+      "operation": "aggregation",
+      "repair_step_index": 0,
+      "input_column": "sales",
+      "output_column": "revenue",
+      "group_by": [
+        "company",
+        "year"
+      ],
+      "operator": "sum",
+      "reason": "Sum nonoverlapping regional components for each company and fiscal year to obtain all-region annual revenue in USD. All source rows represent fiscal 2013.",
+      "evidence_paths": [
+        "source.attribute_metadata",
+        "source.selected_supporting_fields[0]",
+        "source.selected_supporting_fields[1]",
+        "source.selected_supporting_fields[2]",
+        "target.attribute_metadata"
+      ]
+    }
+  ]
+}

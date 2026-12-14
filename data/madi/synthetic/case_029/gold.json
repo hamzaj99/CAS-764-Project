@@ -1,0 +1,18 @@
+{
+  "case_id": "case_029",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "scope",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: Web feed may include assisted in-store orders.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Sales recorded by the web reporting feed; feed inclusion rules are not documented.",
+    "Online-channel sales only.",
+    "source columns: company, web_sales"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

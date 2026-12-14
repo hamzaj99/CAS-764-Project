@@ -1,0 +1,24 @@
+{
+  "case_id": "case_012",
+  "compatibility_label": "Repairable",
+  "mismatch_type": "scope",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "market identifies the requested subset.",
+  "repair_required": true,
+  "repair_type": "scope",
+  "gold_repair": {
+    "sql": "SELECT company, sales_amount AS revenue FROM source WHERE market='Canada' ORDER BY company"
+  },
+  "required_source_information": [
+    "company",
+    "market",
+    "sales_amount"
+  ],
+  "evidence_supporting_label": [
+    "Fiscal 2013 company revenue for the market named in each row; each market appears once per company.",
+    "Fiscal 2013 company revenue for market=Canada.",
+    "source columns: company, market, sales_amount"
+  ],
+  "gold_target_omission_reason": null
+}

@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_031",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "segment_sales",
+      "datatype": "number",
+      "description": "Reported sales by business segment; shared-service transactions may appear in several segments.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

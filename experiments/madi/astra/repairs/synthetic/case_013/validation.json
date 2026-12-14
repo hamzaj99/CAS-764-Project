@@ -1,0 +1,19 @@
+{
+  "structural_status": "passed",
+  "problems": [],
+  "source_rows": 6,
+  "repaired_rows": 3,
+  "operation_checks": [
+    {
+      "operation": "scope_filter",
+      "rows_before": 6,
+      "rows_after": 3,
+      "filter_postcondition": true
+    }
+  ],
+  "gold_output_validation": {
+    "status": "passed",
+    "exact_match": true,
+    "numeric_tolerance": "0"
+  }
+}

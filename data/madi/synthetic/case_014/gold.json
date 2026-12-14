@@ -1,0 +1,24 @@
+{
+  "case_id": "case_014",
+  "compatibility_label": "Repairable",
+  "mismatch_type": "scope",
+  "source_concept": "company assets",
+  "target_concept": "company assets",
+  "reason": "division identifies the requested subset.",
+  "repair_required": true,
+  "repair_type": "scope",
+  "gold_repair": {
+    "sql": "SELECT company, asset_balance AS assets FROM source WHERE division='consumer' ORDER BY company"
+  },
+  "required_source_information": [
+    "company",
+    "division",
+    "asset_balance"
+  ],
+  "evidence_supporting_label": [
+    "Fiscal 2013 company assets for the division named in each row; each division appears once per company.",
+    "Fiscal 2013 company assets for division=consumer.",
+    "source columns: company, division, asset_balance"
+  ],
+  "gold_target_omission_reason": null
+}

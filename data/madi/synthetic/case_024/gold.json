@@ -1,0 +1,20 @@
+{
+  "case_id": "case_024",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "aggregation",
+  "source_concept": "company peak_sales",
+  "target_concept": "company peak_sales",
+  "reason": "The source is a lossy summary of the required target value. Missing: Canadian store-level daily values",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "Canadian store-level daily values"
+  ],
+  "evidence_supporting_label": [
+    "Maximum daily sales across all stores in fiscal 2013; store-level daily values were discarded.",
+    "Maximum daily sales for Canadian stores in fiscal 2013.",
+    "source columns: company, global_peak"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

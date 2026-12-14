@@ -1,0 +1,12 @@
+{
+  "source_dataset": "company_profile_extract_024",
+  "target_dataset": "mediated_company_profile",
+  "mappings": [
+    {
+      "source_attribute": "global_peak",
+      "target_attribute": "peak_sales",
+      "concept": "company peak_sales",
+      "status": "established_concept_correspondence"
+    }
+  ]
+}

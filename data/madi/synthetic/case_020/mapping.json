@@ -1,0 +1,12 @@
+{
+  "source_dataset": "company_profile_extract_020",
+  "target_dataset": "mediated_company_profile",
+  "mappings": [
+    {
+      "source_attribute": "sales_all",
+      "target_attribute": "revenue",
+      "concept": "company revenue",
+      "status": "established_concept_correspondence"
+    }
+  ]
+}

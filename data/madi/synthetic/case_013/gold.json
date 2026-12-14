@@ -1,0 +1,24 @@
+{
+  "case_id": "case_013",
+  "compatibility_label": "Repairable",
+  "mismatch_type": "scope",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "channel identifies the requested subset.",
+  "repair_required": true,
+  "repair_type": "scope",
+  "gold_repair": {
+    "sql": "SELECT company, sales_amount AS revenue FROM source WHERE channel='online' ORDER BY company"
+  },
+  "required_source_information": [
+    "company",
+    "channel",
+    "sales_amount"
+  ],
+  "evidence_supporting_label": [
+    "Fiscal 2013 company revenue for the channel named in each row; each channel appears once per company.",
+    "Fiscal 2013 company revenue for channel=online.",
+    "source columns: company, channel, sales_amount"
+  ],
+  "gold_target_omission_reason": null
+}

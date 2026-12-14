@@ -1,0 +1,18 @@
+{
+  "structural_status": "passed",
+  "problems": [],
+  "source_rows": 3,
+  "repaired_rows": 3,
+  "operation_checks": [
+    {
+      "operation": "unit_conversion",
+      "rows_before": 3,
+      "rows_after": 3
+    }
+  ],
+  "gold_output_validation": {
+    "status": "passed",
+    "exact_match": true,
+    "numeric_tolerance": "0"
+  }
+}

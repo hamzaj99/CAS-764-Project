@@ -1,0 +1,20 @@
+{
+  "case_id": "case_022",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "aggregation",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "The source is a lossy summary of the required target value. Missing: Quarter-level revenue",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "Quarter-level revenue"
+  ],
+  "evidence_supporting_label": [
+    "Fiscal 2013 annual revenue; quarterly source records were discarded.",
+    "Revenue for quarter 1 of fiscal 2013.",
+    "source columns: company, year_sales"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

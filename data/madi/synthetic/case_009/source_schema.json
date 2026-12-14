@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_009",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "reported_sales",
+      "datatype": "number",
+      "description": "Company revenue reported in million USD for fiscal 2013.",
+      "unit": "million USD",
+      "scope": "",
+      "aggregation": "",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "case_018",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "unit",
+  "source_concept": "company assets",
+  "target_concept": "company assets",
+  "reason": "The source is a lossy summary of the required target value. Missing: Exact dollars below one million USD",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "Exact dollars below one million USD"
+  ],
+  "evidence_supporting_label": [
+    "Company assets rounded to whole million USD; exact amount was discarded.",
+    "Exact company assets in USD.",
+    "source columns: company, assets_m"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

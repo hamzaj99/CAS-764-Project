@@ -1,0 +1,36 @@
+{
+  "dataset": "company_profile_extract_014",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "division",
+      "datatype": "string",
+      "description": "Division category represented by the record.",
+      "unit": "string",
+      "scope": "",
+      "aggregation": "category key",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "asset_balance",
+      "datatype": "number",
+      "description": "Fiscal 2013 company assets for the division named in each row; each division appears once per company.",
+      "unit": "USD",
+      "scope": "per division",
+      "aggregation": "",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+company,year,region,sales
+ICBC,2013,East,80
+ICBC,2013,West,70
+ICBC,2013,Central,95
+China Construction Bank,2013,East,90
+China Construction Bank,2013,West,80
+China Construction Bank,2013,Central,105
+Agricultural Bank of China,2013,East,100
+Agricultural Bank of China,2013,West,90
+Agricultural Bank of China,2013,Central,115

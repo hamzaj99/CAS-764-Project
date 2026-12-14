@@ -1,0 +1,20 @@
+{
+  "case_id": "case_023",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "aggregation",
+  "source_concept": "company employees",
+  "target_concept": "company employees",
+  "reason": "The source is a lossy summary of the required target value. Missing: December headcount",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "December headcount"
+  ],
+  "evidence_supporting_label": [
+    "Average employee count across fiscal 2013; monthly counts were discarded.",
+    "Employee count in December 2013.",
+    "source columns: company, annual_staff_avg"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

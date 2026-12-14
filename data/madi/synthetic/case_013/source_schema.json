@@ -1,0 +1,36 @@
+{
+  "dataset": "company_profile_extract_013",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "channel",
+      "datatype": "string",
+      "description": "Channel category represented by the record.",
+      "unit": "string",
+      "scope": "",
+      "aggregation": "category key",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "sales_amount",
+      "datatype": "number",
+      "description": "Fiscal 2013 company revenue for the channel named in each row; each channel appears once per company.",
+      "unit": "USD",
+      "scope": "per channel",
+      "aggregation": "",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

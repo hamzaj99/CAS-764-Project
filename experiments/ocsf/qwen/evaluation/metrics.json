@@ -1,0 +1,410 @@
+{
+  "abstention_rate": 0.0,
+  "accuracy": 0.7586206896551724,
+  "by_source_dataset": {
+    "ipfix": {
+      "abstention_rate": 0.0,
+      "accuracy": 0.8888888888888888,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 3,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 5,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 0
+        }
+      },
+      "correct_cases": 8,
+      "gold_class_counts": {
+        "Direct": 3,
+        "Incompatible": 5,
+        "Repairable": 0,
+        "Uncertain": 1
+      },
+      "macro_f1": 0.4772727272727273,
+      "macro_precision": 0.45833333333333337,
+      "macro_recall": 0.5,
+      "misclassified_cases": [
+        {
+          "case_id": "ocsf_006",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.9090909090909091,
+          "precision": 0.8333333333333334,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Uncertain": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 3,
+        "Incompatible": 6,
+        "Repairable": 0,
+        "Uncertain": 0
+      },
+      "total_cases": 9,
+      "verification": {
+        "automatic_coverage": 0.7777777777777778,
+        "correct_among_verified": 7,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 2,
+        "rejected": 0,
+        "verified": 7,
+        "verified_accuracy": 1.0
+      }
+    },
+    "suricata": {
+      "abstention_rate": 0.0,
+      "accuracy": 0.6,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 1,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 2,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 3,
+          "Uncertain": 0
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 4,
+          "Repairable": 0,
+          "Uncertain": 0
+        }
+      },
+      "correct_cases": 6,
+      "gold_class_counts": {
+        "Direct": 1,
+        "Incompatible": 2,
+        "Repairable": 3,
+        "Uncertain": 4
+      },
+      "macro_f1": 0.625,
+      "macro_precision": 0.5833333333333334,
+      "macro_recall": 0.75,
+      "misclassified_cases": [
+        {
+          "case_id": "ocsf_016",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "ocsf_020",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "ocsf_021",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "ocsf_031",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.5,
+          "precision": 0.3333333333333333,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Uncertain": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 1,
+        "Incompatible": 6,
+        "Repairable": 3,
+        "Uncertain": 0
+      },
+      "total_cases": 10,
+      "verification": {
+        "automatic_coverage": 0.5,
+        "correct_among_verified": 5,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 5,
+        "rejected": 0,
+        "verified": 5,
+        "verified_accuracy": 1.0
+      }
+    },
+    "zeek": {
+      "abstention_rate": 0.0,
+      "accuracy": 0.8,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 4,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 3,
+          "Uncertain": 0
+        },
+        "Uncertain": {
+          "Direct": 1,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 0
+        }
+      },
+      "correct_cases": 8,
+      "gold_class_counts": {
+        "Direct": 4,
+        "Incompatible": 1,
+        "Repairable": 3,
+        "Uncertain": 2
+      },
+      "macro_f1": 0.6388888888888888,
+      "macro_precision": 0.575,
+      "macro_recall": 0.75,
+      "misclassified_cases": [
+        {
+          "case_id": "ocsf_011",
+          "gold_class": "Uncertain",
+          "predicted_class": "Direct",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "ocsf_032",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 0.888888888888889,
+          "precision": 0.8,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Uncertain": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 5,
+        "Incompatible": 2,
+        "Repairable": 3,
+        "Uncertain": 0
+      },
+      "total_cases": 10,
+      "verification": {
+        "automatic_coverage": 0.7,
+        "correct_among_verified": 7,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 3,
+        "rejected": 0,
+        "verified": 7,
+        "verified_accuracy": 1.0
+      }
+    }
+  },
+  "confusion_matrix": {
+    "Direct": {
+      "Direct": 8,
+      "Incompatible": 0,
+      "Repairable": 0,
+      "Uncertain": 0
+    },
+    "Incompatible": {
+      "Direct": 0,
+      "Incompatible": 8,
+      "Repairable": 0,
+      "Uncertain": 0
+    },
+    "Repairable": {
+      "Direct": 0,
+      "Incompatible": 0,
+      "Repairable": 6,
+      "Uncertain": 0
+    },
+    "Uncertain": {
+      "Direct": 1,
+      "Incompatible": 6,
+      "Repairable": 0,
+      "Uncertain": 0
+    }
+  },
+  "correct_cases": 22,
+  "gold_class_counts": {
+    "Direct": 8,
+    "Incompatible": 8,
+    "Repairable": 6,
+    "Uncertain": 7
+  },
+  "macro_f1": 0.6671122994652406,
+  "macro_precision": 0.6150793650793651,
+  "macro_recall": 0.75,
+  "misclassified_cases": [
+    {
+      "case_id": "ocsf_006",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "ocsf_011",
+      "gold_class": "Uncertain",
+      "predicted_class": "Direct",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "ocsf_016",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "ocsf_020",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "ocsf_021",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "ocsf_031",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "ocsf_032",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    }
+  ],
+  "per_class": {
+    "Direct": {
+      "f1": 0.9411764705882353,
+      "precision": 0.8888888888888888,
+      "recall": 1.0
+    },
+    "Incompatible": {
+      "f1": 0.7272727272727273,
+      "precision": 0.5714285714285714,
+      "recall": 1.0
+    },
+    "Repairable": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "Uncertain": {
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "predicted_class_counts": {
+    "Direct": 9,
+    "Incompatible": 14,
+    "Repairable": 6,
+    "Uncertain": 0
+  },
+  "total_cases": 29,
+  "verification": {
+    "automatic_coverage": 0.6551724137931034,
+    "correct_among_verified": 19,
+    "incorrect_rejected_case_ids": [],
+    "incorrect_verified_case_ids": [],
+    "needs_review": 10,
+    "rejected": 0,
+    "verified": 19,
+    "verified_accuracy": 1.0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "case_030",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "aggregation",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: The covered period for each value is unknown.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Sales total for each reporting period; period boundaries were not retained.",
+    "Annual revenue for fiscal 2013.",
+    "source columns: company, period_sales"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

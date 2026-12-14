@@ -1,0 +1,69 @@
+{
+  "by_subset": {
+    "madi": {
+      "by_class": {
+        "Direct": {
+          "needs_review": 3,
+          "rejected": 3,
+          "verified": 2
+        },
+        "Incompatible": {
+          "needs_review": 6
+        },
+        "Repairable": {
+          "needs_review": 4
+        },
+        "Uncertain": {
+          "needs_review": 1,
+          "verified": 2
+        }
+      },
+      "dataset": "madi",
+      "model": "qwen3.8-flash",
+      "note": "Development verification only; no gold labels or inference used.",
+      "status_counts": {
+        "needs_review": 14,
+        "rejected": 3,
+        "verified": 4
+      },
+      "total": 21
+    },
+    "synthetic": {
+      "by_class": {
+        "Direct": {
+          "needs_review": 3,
+          "rejected": 1,
+          "verified": 5
+        },
+        "Incompatible": {
+          "needs_review": 9,
+          "verified": 2
+        },
+        "Repairable": {
+          "needs_review": 2,
+          "verified": 6
+        },
+        "Uncertain": {
+          "needs_review": 3,
+          "verified": 1
+        }
+      },
+      "dataset": "synthetic",
+      "model": "qwen3.8-flash",
+      "note": "Development verification only; no gold labels or inference used.",
+      "status_counts": {
+        "needs_review": 17,
+        "rejected": 1,
+        "verified": 14
+      },
+      "total": 32
+    }
+  },
+  "dataset": "madi53",
+  "status_counts": {
+    "needs_review": 31,
+    "rejected": 4,
+    "verified": 18
+  },
+  "total": 53
+}

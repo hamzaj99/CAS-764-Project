@@ -1,0 +1,20 @@
+{
+  "case_id": "case_020",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "scope",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "The source is a lossy summary of the required target value. Missing: Channel breakdown",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "Channel breakdown"
+  ],
+  "evidence_supporting_label": [
+    "Fiscal 2013 sales across all channels; channel detail was discarded.",
+    "Fiscal 2013 online-channel sales.",
+    "source columns: company, sales_all"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

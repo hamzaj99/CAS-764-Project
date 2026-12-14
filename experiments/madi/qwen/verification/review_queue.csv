@@ -1,0 +1,36 @@
+case_id,model,compatibility_class,gate_status,reason
+case_004,qwen3.8-flash,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.
+case_006,qwen3.8-flash,Direct,needs_review,Decision lacks evidence citations from both sides.
+case_007,qwen3.8-flash,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.
+case_015,qwen3.8-flash,Repairable,needs_review,Grouping keys and non-overlap require a validated repair plan or human review.
+case_016,qwen3.8-flash,Repairable,needs_review,Grouping keys and non-overlap require a validated repair plan or human review.
+case_019,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_020,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_021,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_022,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_023,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_024,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_025,qwen3.8-flash,Direct,rejected,"Declared units/scales differ: ('USD', Decimal('1000000000')) versus ('USD', Decimal('1')).; Evidence Builder reported a possible contradiction.; Focal descriptions do not explicitly match; meaning needs review."
+case_027,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_028,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_029,qwen3.8-flash,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+case_030,qwen3.8-flash,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+case_031,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_032,qwen3.8-flash,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_dbpedia_annual_income__revenue,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_dbpedia_established__founded,qwen3.8-flash,Direct,needs_review,Full-date strings may encode year-only values as January 1.
+madi_dbpedia_headquarters__city,qwen3.8-flash,Repairable,needs_review,Representation transformation semantics require a checked plan or human review.; Representation transformation semantics require a checked plan or human review.; Representation transformation semantics require a checked plan or human review.; Representation transformation semantics require a checked plan or human review.
+madi_dbpedia_keypeople_name__keypeople,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_dbpedia_nation__country,qwen3.8-flash,Direct,rejected,40 distinct source values are not canonical target country names.
+madi_dbpedia_org_name__name,qwen3.8-flash,Repairable,needs_review,Representation transformation semantics require a checked plan or human review.
+madi_dbpedia_total_assets_val__assets,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_forbes_asset_value__assets,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_forbes_company__name,qwen3.8-flash,Direct,rejected,At least one source name retains a legal-form suffix forbidden by target.
+madi_forbes_forbes_url__id,qwen3.8-flash,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_forbes_region__country,qwen3.8-flash,Repairable,needs_review,Representation transformation semantics require a checked plan or human review.
+madi_forbes_sales_figure__revenue,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_fullcontact_attribute_2__name,qwen3.8-flash,Repairable,needs_review,Representation transformation semantics require a checked plan or human review.
+madi_fullcontact_attribute_3__country,qwen3.8-flash,Direct,rejected,5 distinct source values are not canonical target country names.
+madi_fullcontact_attribute_4__city,qwen3.8-flash,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.; Evidence Builder reported a possible contradiction.; Focal descriptions do not explicitly match; meaning needs review.
+madi_fullcontact_attribute_5__keypeople,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_fullcontact_attribute_6__founded,qwen3.8-flash,Direct,needs_review,Full-date strings may encode year-only values as January 1.

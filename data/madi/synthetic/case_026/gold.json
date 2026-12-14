@@ -1,0 +1,18 @@
+{
+  "case_id": "case_026",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "unit",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: Source currency is absent.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Annual company sales; export does not identify currency.",
+    "Annual company revenue in USD.",
+    "source columns: company, sales"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

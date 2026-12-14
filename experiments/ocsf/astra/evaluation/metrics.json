@@ -1,0 +1,353 @@
+{
+  "abstention_rate": 0.1724137931034483,
+  "accuracy": 0.9310344827586207,
+  "by_source_dataset": {
+    "ipfix": {
+      "abstention_rate": 0.1111111111111111,
+      "accuracy": 1.0,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 3,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 5,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 1
+        }
+      },
+      "correct_cases": 9,
+      "gold_class_counts": {
+        "Direct": 3,
+        "Incompatible": 5,
+        "Repairable": 0,
+        "Uncertain": 1
+      },
+      "macro_f1": 0.75,
+      "macro_precision": 0.75,
+      "macro_recall": 0.75,
+      "misclassified_cases": [],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Uncertain": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 3,
+        "Incompatible": 5,
+        "Repairable": 0,
+        "Uncertain": 1
+      },
+      "total_cases": 9,
+      "verification": {
+        "automatic_coverage": 0.8888888888888888,
+        "correct_among_verified": 8,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 1,
+        "rejected": 0,
+        "verified": 8,
+        "verified_accuracy": 1.0
+      }
+    },
+    "suricata": {
+      "abstention_rate": 0.3,
+      "accuracy": 0.9,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 1,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 2,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 3,
+          "Uncertain": 0
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 3
+        }
+      },
+      "correct_cases": 9,
+      "gold_class_counts": {
+        "Direct": 1,
+        "Incompatible": 2,
+        "Repairable": 3,
+        "Uncertain": 4
+      },
+      "macro_f1": 0.9142857142857143,
+      "macro_precision": 0.9166666666666666,
+      "macro_recall": 0.9375,
+      "misclassified_cases": [
+        {
+          "case_id": "ocsf_021",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.8,
+          "precision": 0.6666666666666666,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Uncertain": {
+          "f1": 0.8571428571428571,
+          "precision": 1.0,
+          "recall": 0.75
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 1,
+        "Incompatible": 3,
+        "Repairable": 3,
+        "Uncertain": 3
+      },
+      "total_cases": 10,
+      "verification": {
+        "automatic_coverage": 0.8,
+        "correct_among_verified": 8,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 2,
+        "rejected": 0,
+        "verified": 8,
+        "verified_accuracy": 1.0
+      }
+    },
+    "zeek": {
+      "abstention_rate": 0.1,
+      "accuracy": 0.9,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 4,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 3,
+          "Uncertain": 0
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 1,
+          "Uncertain": 1
+        }
+      },
+      "correct_cases": 9,
+      "gold_class_counts": {
+        "Direct": 4,
+        "Incompatible": 1,
+        "Repairable": 3,
+        "Uncertain": 2
+      },
+      "macro_f1": 0.8809523809523809,
+      "macro_precision": 0.9375,
+      "macro_recall": 0.875,
+      "misclassified_cases": [
+        {
+          "case_id": "ocsf_032",
+          "gold_class": "Uncertain",
+          "predicted_class": "Repairable",
+          "verification_status": "rejected"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 0.8571428571428571,
+          "precision": 0.75,
+          "recall": 1.0
+        },
+        "Uncertain": {
+          "f1": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.5
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 4,
+        "Incompatible": 1,
+        "Repairable": 4,
+        "Uncertain": 1
+      },
+      "total_cases": 10,
+      "verification": {
+        "automatic_coverage": 0.8,
+        "correct_among_verified": 8,
+        "incorrect_rejected_case_ids": [
+          "ocsf_032"
+        ],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 1,
+        "rejected": 1,
+        "verified": 8,
+        "verified_accuracy": 1.0
+      }
+    }
+  },
+  "confusion_matrix": {
+    "Direct": {
+      "Direct": 8,
+      "Incompatible": 0,
+      "Repairable": 0,
+      "Uncertain": 0
+    },
+    "Incompatible": {
+      "Direct": 0,
+      "Incompatible": 8,
+      "Repairable": 0,
+      "Uncertain": 0
+    },
+    "Repairable": {
+      "Direct": 0,
+      "Incompatible": 0,
+      "Repairable": 6,
+      "Uncertain": 0
+    },
+    "Uncertain": {
+      "Direct": 0,
+      "Incompatible": 1,
+      "Repairable": 1,
+      "Uncertain": 5
+    }
+  },
+  "correct_cases": 27,
+  "gold_class_counts": {
+    "Direct": 8,
+    "Incompatible": 8,
+    "Repairable": 6,
+    "Uncertain": 7
+  },
+  "macro_f1": 0.9243966817496229,
+  "macro_precision": 0.9365079365079365,
+  "macro_recall": 0.9285714285714286,
+  "misclassified_cases": [
+    {
+      "case_id": "ocsf_021",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "ocsf_032",
+      "gold_class": "Uncertain",
+      "predicted_class": "Repairable",
+      "verification_status": "rejected"
+    }
+  ],
+  "per_class": {
+    "Direct": {
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "Incompatible": {
+      "f1": 0.9411764705882353,
+      "precision": 0.8888888888888888,
+      "recall": 1.0
+    },
+    "Repairable": {
+      "f1": 0.923076923076923,
+      "precision": 0.8571428571428571,
+      "recall": 1.0
+    },
+    "Uncertain": {
+      "f1": 0.8333333333333333,
+      "precision": 1.0,
+      "recall": 0.7142857142857143
+    }
+  },
+  "predicted_class_counts": {
+    "Direct": 8,
+    "Incompatible": 9,
+    "Repairable": 7,
+    "Uncertain": 5
+  },
+  "total_cases": 29,
+  "verification": {
+    "automatic_coverage": 0.8275862068965517,
+    "correct_among_verified": 24,
+    "incorrect_rejected_case_ids": [
+      "ocsf_032"
+    ],
+    "incorrect_verified_case_ids": [],
+    "needs_review": 4,
+    "rejected": 1,
+    "verified": 24,
+    "verified_accuracy": 1.0
+  }
+}

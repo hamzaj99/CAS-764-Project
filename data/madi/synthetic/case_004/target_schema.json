@@ -1,0 +1,20 @@
+{
+  "dataset": "mediated_company_profile",
+  "description": "Target company records for the stated reporting period and population.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company identifier in the output."
+    },
+    {
+      "name": "units",
+      "datatype": "number",
+      "description": "Units shipped in quarter 1",
+      "unit": "count",
+      "scope": "company",
+      "aggregation": "same grain",
+      "temporal_interpretation": ""
+    }
+  ]
+}

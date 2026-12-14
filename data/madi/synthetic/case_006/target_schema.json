@@ -1,0 +1,20 @@
+{
+  "dataset": "mediated_company_profile",
+  "description": "Target company records for the stated reporting period and population.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company identifier in the output."
+    },
+    {
+      "name": "employees",
+      "datatype": "number",
+      "description": "Employees in Canadian operations",
+      "unit": "people",
+      "scope": "Canada",
+      "aggregation": "same grain",
+      "temporal_interpretation": ""
+    }
+  ]
+}

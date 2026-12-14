@@ -1,0 +1,18 @@
+{
+  "case_id": "case_028",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "scope",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: Region membership is not defined.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Revenue for the regional business unit; the region definition was not included.",
+    "Revenue for Canadian operations.",
+    "source columns: company, regional_sales"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

@@ -1,0 +1,119 @@
+{
+  "dataset": "ipfix",
+  "format": "decoded IPFIX Information Elements in CSV",
+  "version": "IANA IPFIX registry accessed 2026-11-20; RFC 7012 information model",
+  "fields": [
+    {
+      "name": "sourceIPv4Address",
+      "datatype": "ipv4Address",
+      "description": "The IPv4 source address in the IP packet header.",
+      "unit": "not specified",
+      "element_id": 8,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "sourceIPv6Address",
+      "datatype": "ipv6Address",
+      "description": "The IPv6 source address in the IP packet header.",
+      "unit": "not specified",
+      "element_id": 27,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "destinationIPv4Address",
+      "datatype": "ipv4Address",
+      "description": "The IPv4 destination address in the IP packet header.",
+      "unit": "not specified",
+      "element_id": 12,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "destinationIPv6Address",
+      "datatype": "ipv6Address",
+      "description": "The IPv6 destination address in the IP packet header.",
+      "unit": "not specified",
+      "element_id": 28,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "sourceTransportPort",
+      "datatype": "unsigned16",
+      "description": "The source port identifier in the transport protocol header. For transport protocols such as UDP, TCP, SCTP, and DCCP, this is the source port number given in the respective header. This field MAY also be used for future transport protocols that have 16-bit source port identifiers.",
+      "unit": "not specified",
+      "element_id": 7,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "destinationTransportPort",
+      "datatype": "unsigned16",
+      "description": "The destination port identifier in the transport protocol header. For transport protocols such as UDP, TCP, SCTP, and DCCP, this is the destination port number given in the respective header. This field MAY also be used for future transport protocols that have 16-bit destination port identifiers.",
+      "unit": "not specified",
+      "element_id": 11,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "protocolIdentifier",
+      "datatype": "unsigned8",
+      "description": "The value of the protocol number in the IP packet header. The protocol number identifies the IP packet payload type. Protocol numbers are defined in the IANA Protocol Numbers registry. In Internet Protocol version 4 (IPv4), this is carried in the Protocol field. In Internet Protocol version 6 (IPv6), this is carried in the Next Header field in the last extension header of the packet.",
+      "unit": "not specified",
+      "element_id": 4,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "octetDeltaCount",
+      "datatype": "unsigned64",
+      "description": "The number of octets since the previous report (if any) in incoming packets for this Flow at the Observation Point. The number of octets includes IP header(s) and IP payload.",
+      "unit": "octets",
+      "element_id": 1,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "packetDeltaCount",
+      "datatype": "unsigned64",
+      "description": "The number of incoming packets since the previous report (if any) for this Flow at the Observation Point.",
+      "unit": "packets",
+      "element_id": 2,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "flowStartMilliseconds",
+      "datatype": "dateTimeMilliseconds",
+      "description": "The absolute timestamp of the first packet of this Flow.",
+      "unit": "milliseconds",
+      "element_id": 152,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "flowEndMilliseconds",
+      "datatype": "dateTimeMilliseconds",
+      "description": "The absolute timestamp of the last packet of this Flow.",
+      "unit": "milliseconds",
+      "element_id": 153,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "flowDurationMilliseconds",
+      "datatype": "unsigned32",
+      "description": "The difference in time between the first observed packet of this Flow and the last observed packet of this Flow.",
+      "unit": "milliseconds",
+      "element_id": 161,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "flowId",
+      "datatype": "unsigned64",
+      "description": "An identifier of a Flow that is unique within an Observation Domain. This Information Element can be used to distinguish between different Flows if Flow Keys such as IP addresses and port numbers are not reported or are reported in separate records.",
+      "unit": "not specified",
+      "element_id": 148,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    },
+    {
+      "name": "flowDirection",
+      "datatype": "unsigned8",
+      "description": "The direction of the Flow observed at the Observation Point. There are only two values defined. 0x00: ingress flow 0x01: egress flow",
+      "unit": "not specified",
+      "element_id": 61,
+      "reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv"
+    }
+  ]
+}

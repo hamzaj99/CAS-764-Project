@@ -1,0 +1,11 @@
+case_id,model,compatibility_class,gate_status,reason
+ocsf_006,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+ocsf_011,qwen3.8-flash,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.; Focal descriptions do not explicitly match; meaning needs review.
+ocsf_014,qwen3.8-flash,Repairable,needs_review,Target does not state a machine-checkable field=value predicate.
+ocsf_016,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+ocsf_020,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+ocsf_021,qwen3.8-flash,Incompatible,needs_review,Missing timezone policy does not establish irreversible loss.
+ocsf_022,qwen3.8-flash,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.; Focal descriptions do not explicitly match; meaning needs review.
+ocsf_024,qwen3.8-flash,Incompatible,needs_review,"Information loss is explicit, but the decision names a different mismatch dimension."
+ocsf_031,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+ocsf_032,qwen3.8-flash,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."

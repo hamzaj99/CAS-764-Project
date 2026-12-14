@@ -1,0 +1,23 @@
+{
+  "case_id": "case_011",
+  "compatibility_label": "Repairable",
+  "mismatch_type": "unit",
+  "source_concept": "company employees",
+  "target_concept": "company employees",
+  "reason": "Published scale is thousand people; target uses people.",
+  "repair_required": true,
+  "repair_type": "unit",
+  "gold_repair": {
+    "sql": "SELECT company, CAST(ROUND(headcount_k * 1000) AS INTEGER) AS employees FROM source ORDER BY company"
+  },
+  "required_source_information": [
+    "company",
+    "headcount_k"
+  ],
+  "evidence_supporting_label": [
+    "Company employees reported in thousand people for fiscal 2013.",
+    "Company employees in people for fiscal 2013.",
+    "source columns: company, headcount_k"
+  ],
+  "gold_target_omission_reason": null
+}

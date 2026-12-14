@@ -1,0 +1,24 @@
+{
+  "mapping": {
+    "source_attribute": "headcount_k",
+    "target_attribute": "employees"
+  },
+  "operations": [
+    {
+      "operation": "unit_conversion",
+      "repair_step_index": 0,
+      "input_column": "headcount_k",
+      "output_column": "employees",
+      "factor": 1000.0,
+      "source_unit": "thousand people",
+      "target_unit": "people",
+      "reason": "Multiply by 1000 to convert employee counts from thousand people to people.",
+      "evidence_paths": [
+        "source.attribute_metadata.unit",
+        "source.attribute_metadata.description",
+        "target.attribute_metadata.unit",
+        "target.attribute_metadata.description"
+      ]
+    }
+  ]
+}

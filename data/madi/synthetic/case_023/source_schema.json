@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_023",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "annual_staff_avg",
+      "datatype": "number",
+      "description": "Average employee count across fiscal 2013; monthly counts were discarded.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "coarse aggregate",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

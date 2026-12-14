@@ -1,0 +1,22 @@
+{
+  "mapping": {
+    "source_attribute": "reported_sales",
+    "target_attribute": "revenue"
+  },
+  "operations": [
+    {
+      "operation": "unit_conversion",
+      "repair_step_index": 0,
+      "input_column": "reported_sales",
+      "output_column": "revenue",
+      "factor": 1000000.0,
+      "source_unit": "million USD",
+      "target_unit": "USD",
+      "reason": "Convert fiscal 2013 company revenue from million USD to USD by multiplying by 1,000,000.",
+      "evidence_paths": [
+        "source.attribute_metadata",
+        "target.attribute_metadata"
+      ]
+    }
+  ]
+}

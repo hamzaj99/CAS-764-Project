@@ -1,0 +1,18 @@
+{
+  "case_id": "case_004",
+  "compatibility_label": "Direct",
+  "mismatch_type": "aggregation",
+  "source_concept": "company units",
+  "target_concept": "company units",
+  "reason": "Source and target descriptions specify the same unit, scope, period and grain.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Units shipped in quarter 1",
+    "Units shipped in quarter 1",
+    "source columns: company, units_sold"
+  ],
+  "gold_target_omission_reason": null
+}

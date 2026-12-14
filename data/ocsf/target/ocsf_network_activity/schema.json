@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "OCSF Network Activity",
+  "name": "network_activity",
+  "class_uid": 4001,
+  "ocsf_version": "1.10.0-dev",
+  "ocsf_commit": "2c75d30c3fff4ff0b5cf0e69754211445106716e",
+  "source_class_path": "events/network/network_activity.json",
+  "description": "Network Activity events report network connection and traffic activity.",
+  "properties": {
+    "time": {
+      "type": "integer",
+      "x-ocsf-type": "timestamp_t",
+      "description": "The primary timestamp of the event - when the activity actually occurred at the source. This does not capture when the event record was created or serialized by the source system; for event lifecycle timestamps such as ingestion and processing, use <code>metadata.logged_time</code> and <code>metadata.processed_time</code> respectively, or the equivalent attributes in the <code>metadata.loggers</code> array when recording pipeline stages. For aggregate events (<code>count</code> &gt; 1), set this to <code>start_time</code> (the earliest OCSF <code>time</code> in the aggregate) to preserve causal ordering and consistent timeline alignment. Note: finding classes redefine <code>time</code> as the finding creation time rather than the activity occurrence time. This <b>must</b> be a UTC epoch value in milliseconds (e.g., <code>1776881335332</code>). Mappers should use the most precise and authoritative timestamp available from the source.",
+      "x-ocsf-requirement": "required"
+    },
+    "activity_id": {
+      "type": "integer",
+      "x-ocsf-type": "integer_t",
+      "description": "The normalized identifier of the activity that triggered the event. Each event class defines its own set of activity values. Use <code>0</code> (Unknown) when the activity cannot be determined. Use <code>99</code> (Other) when the activity does not match any defined value, in which case <code>activity_name</code> must be populated with the source-specific label.",
+      "x-ocsf-requirement": "inherited",
+      "x-ocsf-enum": {
+        "1": {
+          "caption": "Open",
+          "description": "A new network connection was opened."
+        },
+        "2": {
+          "caption": "Close",
+          "description": "The network connection was closed."
+        },
+        "3": {
+          "caption": "Reset",
+          "description": "The network connection was abnormally terminated or closed by a middle device like firewalls."
+        },
+        "4": {
+          "caption": "Fail",
+          "description": "The network connection failed. For example a connection timeout or no route to host."
+        },
+        "5": {
+          "caption": "Refuse",
+          "description": "The network connection was refused. For example an attempt to connect to a server port which is not open."
+        },
+        "6": {
+          "caption": "Traffic",
+          "description": "Network traffic report."
+        },
+        "7": {
+          "caption": "Listen",
+          "description": "A network endpoint began listening for new network connections."
+        }
+      }
+    },
+    "activity_name": {
+      "type": "string",
+      "x-ocsf-type": "string_t",
+      "description": "The event activity name, as defined by the <code>activity_id</code>. When <code>activity_id</code> is <code>99</code> (Other), this attribute <b>must</b> contain the source-specific activity label. For all other <code>activity_id</code> values, this must match the caption defined for that <code>activity_id</code> enum value.",
+      "x-ocsf-requirement": "optional"
+    },
+    "status_id": {
+      "type": "integer",
+      "x-ocsf-type": "integer_t",
+      "description": "The normalized status of the event outcome. Use this family of attributes to convey the outcome of the activity described by the event. Producers should map their source outcome to <code>1</code> (Success) or <code>2</code> (Failure). Use <code>0</code> (Unknown) when the outcome cannot be determined, and <code>99</code> (Other) with a populated <code>status</code> string when the source value does not map cleanly.",
+      "x-ocsf-requirement": "recommended",
+      "x-ocsf-enum": {
+        "1": {
+          "caption": "Success",
+          "description": "The activity completed successfully."
+        },
+        "2": {
+          "caption": "Failure",
+          "description": "The activity failed."
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "x-ocsf-type": "string_t",
+      "description": "The event status label, normalized to the caption of the <code>status_id</code> value. When <code>status_id</code> is <code>99</code> (Other), this attribute <b>must</b> contain the source-specific status label. For all other values, this must match the caption defined for that <code>status_id</code> enum value (e.g., <code>\"Success\"</code> for <code>status_id: 1</code>).",
+      "x-ocsf-requirement": "recommended"
+    },
+    "status_code": {
+      "type": "string",
+      "x-ocsf-type": "string_t",
+      "description": "The source-specific status or error code as reported by the event source. For example, a Windows logon failure code (<code>0x18</code>), an HTTP response code (<code>403</code>), or an AWS API error code. This preserves the original code for detailed troubleshooting beyond what <code>status_id</code> conveys.",
+      "x-ocsf-requirement": "recommended"
+    },
+    "app_protocol_name": {
+      "type": "string",
+      "x-ocsf-type": "string_t",
+      "description": "The application-layer (Layer 7) protocol name identified by deep packet inspection or packet parsing (e.g., <code>https</code>, <code>quic</code>, <code>ssh</code>, <code>dns</code>), expressed as an IANA-registered service name from the IANA Service Name and Transport Protocol Port Number Registry.\n\n<p><b>Note:</b> Port numbers alone are not always a reliable indicator of the actual application protocol in use.</p>",
+      "x-ocsf-requirement": "optional"
+    },
+    "src_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "x-ocsf-type": "ip_t",
+          "description": "The IP address of the endpoint, in either IPv4 or IPv6 format.",
+          "x-ocsf-requirement": "recommended"
+        },
+        "port": {
+          "type": "integer",
+          "x-ocsf-type": "port_t",
+          "description": "The port used for communication within the network connection.",
+          "x-ocsf-requirement": "recommended"
+        }
+      }
+    },
+    "dst_endpoint": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string",
+          "x-ocsf-type": "ip_t",
+          "description": "The IP address of the endpoint, in either IPv4 or IPv6 format.",
+          "x-ocsf-requirement": "recommended"
+        },
+        "port": {
+          "type": "integer",
+          "x-ocsf-type": "port_t",
+          "description": "The port used for communication within the network connection.",
+          "x-ocsf-requirement": "recommended"
+        }
+      }
+    },
+    "connection_info": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "x-ocsf-type": "string_t",
+          "description": "The unique identifier of the connection.",
+          "x-ocsf-requirement": "recommended"
+        },
+        "protocol_name": {
+          "type": "string",
+          "x-ocsf-type": "string_t",
+          "description": "The IP protocol name in lowercase, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>tcp</code> or <code>udp</code>.",
+          "x-ocsf-requirement": "recommended"
+        },
+        "protocol_num": {
+          "type": "integer",
+          "x-ocsf-type": "integer_t",
+          "description": "The IP protocol number, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>6</code> for TCP and <code>17</code> for UDP.",
+          "x-ocsf-requirement": "recommended"
+        },
+        "direction_id": {
+          "type": "integer",
+          "x-ocsf-type": "integer_t",
+          "description": "The normalized identifier of the direction of the initiated connection, traffic, or email.",
+          "x-ocsf-requirement": "required",
+          "x-ocsf-enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The connection direction is unknown."
+            },
+            "1": {
+              "caption": "Inbound",
+              "description": "Inbound network connection. The connection originated from the Internet or outside network, destined for services on the inside network."
+            },
+            "2": {
+              "caption": "Outbound",
+              "description": "Outbound network connection. The connection originated from inside the network, destined for services on the Internet or outside network."
+            },
+            "3": {
+              "caption": "Lateral",
+              "description": "Lateral network connection. The connection originated from inside the network, destined for services on the inside network."
+            },
+            "4": {
+              "caption": "Local",
+              "description": "Local network connection (<code>localhost</code>). The connection is intra-device, originating from and destined for services running on the same device."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The direction is not mapped. See the <code>direction</code> attribute, which contains a data source specific value."
+            }
+          }
+        },
+        "direction": {
+          "type": "string",
+          "x-ocsf-type": "string_t",
+          "description": "The direction of the initiated connection, traffic, or email, normalized to the caption of the direction_id value. In the case of 'Other', it is defined by the event source.",
+          "x-ocsf-requirement": "optional"
+        }
+      }
+    },
+    "traffic": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The total number of bytes transferred in both directions (sum of <code>bytes_in</code> and <code>bytes_out</code>). Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload.",
+          "x-ocsf-requirement": "recommended"
+        },
+        "bytes_in": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of bytes sent from the destination to the source. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload.",
+          "x-ocsf-requirement": "optional"
+        },
+        "bytes_out": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of bytes sent from the source to the destination. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload.",
+          "x-ocsf-requirement": "optional"
+        },
+        "packets": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The total number of packets transferred in both directions (sum of packets_in and packets_out).",
+          "x-ocsf-requirement": "recommended"
+        },
+        "packets_in": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of packets sent from the destination to the source (inbound direction).",
+          "x-ocsf-requirement": "optional"
+        },
+        "packets_out": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of packets sent from the source to the destination (outbound direction).",
+          "x-ocsf-requirement": "optional"
+        },
+        "data_bytes_in": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of data bytes sent from the destination to the source. Counts the data carried by the Layer 4 (Transport Layer) protocol, excluding the IP header and the transport header (such as TCP, UDP, etc.). Not applicable to protocols carried directly over IP without a transport header, such as ICMP, ICMPv6, IGMP, GRE, ESP and OSPF: leave it unset for those flows, whose bytes are counted by <code>bytes</code>, <code>bytes_in</code> and <code>bytes_out</code>.",
+          "x-ocsf-requirement": "optional"
+        },
+        "data_bytes_out": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of data bytes sent from the source to the destination. Counts the data carried by the Layer 4 (Transport Layer) protocol, excluding the IP header and the transport header (such as TCP, UDP, etc.). Not applicable to protocols carried directly over IP without a transport header, such as ICMP, ICMPv6, IGMP, GRE, ESP and OSPF: leave it unset for those flows, whose bytes are counted by <code>bytes</code>, <code>bytes_in</code> and <code>bytes_out</code>.",
+          "x-ocsf-requirement": "optional"
+        },
+        "start_time": {
+          "type": "integer",
+          "x-ocsf-type": "timestamp_t",
+          "description": "The start time of the observation or reporting period.",
+          "x-ocsf-requirement": "optional"
+        },
+        "end_time": {
+          "type": "integer",
+          "x-ocsf-type": "timestamp_t",
+          "description": "The end time of the observation or reporting period.",
+          "x-ocsf-requirement": "optional"
+        },
+        "timespan": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "integer",
+              "x-ocsf-type": "long_t",
+              "description": "The duration of the time span in milliseconds.",
+              "x-ocsf-requirement": "recommended"
+            }
+          }
+        }
+      }
+    },
+    "cumulative_traffic": {
+      "type": "object",
+      "properties": {
+        "bytes": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The total number of bytes transferred in both directions (sum of <code>bytes_in</code> and <code>bytes_out</code>). Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload.",
+          "x-ocsf-requirement": "recommended"
+        },
+        "bytes_in": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of bytes sent from the destination to the source. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload.",
+          "x-ocsf-requirement": "optional"
+        },
+        "bytes_out": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of bytes sent from the source to the destination. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload.",
+          "x-ocsf-requirement": "optional"
+        },
+        "packets": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The total number of packets transferred in both directions (sum of packets_in and packets_out).",
+          "x-ocsf-requirement": "recommended"
+        },
+        "packets_in": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of packets sent from the destination to the source (inbound direction).",
+          "x-ocsf-requirement": "optional"
+        },
+        "packets_out": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of packets sent from the source to the destination (outbound direction).",
+          "x-ocsf-requirement": "optional"
+        },
+        "data_bytes_in": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of data bytes sent from the destination to the source. Counts the data carried by the Layer 4 (Transport Layer) protocol, excluding the IP header and the transport header (such as TCP, UDP, etc.). Not applicable to protocols carried directly over IP without a transport header, such as ICMP, ICMPv6, IGMP, GRE, ESP and OSPF: leave it unset for those flows, whose bytes are counted by <code>bytes</code>, <code>bytes_in</code> and <code>bytes_out</code>.",
+          "x-ocsf-requirement": "optional"
+        },
+        "data_bytes_out": {
+          "type": "integer",
+          "x-ocsf-type": "long_t",
+          "description": "The number of data bytes sent from the source to the destination. Counts the data carried by the Layer 4 (Transport Layer) protocol, excluding the IP header and the transport header (such as TCP, UDP, etc.). Not applicable to protocols carried directly over IP without a transport header, such as ICMP, ICMPv6, IGMP, GRE, ESP and OSPF: leave it unset for those flows, whose bytes are counted by <code>bytes</code>, <code>bytes_in</code> and <code>bytes_out</code>.",
+          "x-ocsf-requirement": "optional"
+        },
+        "start_time": {
+          "type": "integer",
+          "x-ocsf-type": "timestamp_t",
+          "description": "The start time of the observation or reporting period.",
+          "x-ocsf-requirement": "optional"
+        },
+        "end_time": {
+          "type": "integer",
+          "x-ocsf-type": "timestamp_t",
+          "description": "The end time of the observation or reporting period.",
+          "x-ocsf-requirement": "optional"
+        },
+        "timespan": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "integer",
+              "x-ocsf-type": "long_t",
+              "description": "The duration of the time span in milliseconds.",
+              "x-ocsf-requirement": "recommended"
+            }
+          }
+        }
+      }
+    }
+  },
+  "selected_attribute_paths": [
+    "activity_id",
+    "activity_name",
+    "app_protocol_name",
+    "connection_info.direction",
+    "connection_info.direction_id",
+    "connection_info.protocol_name",
+    "connection_info.protocol_num",
+    "connection_info.uid",
+    "cumulative_traffic.bytes",
+    "cumulative_traffic.bytes_in",
+    "cumulative_traffic.bytes_out",
+    "cumulative_traffic.data_bytes_in",
+    "cumulative_traffic.data_bytes_out",
+    "cumulative_traffic.end_time",
+    "cumulative_traffic.packets",
+    "cumulative_traffic.packets_in",
+    "cumulative_traffic.packets_out",
+    "cumulative_traffic.start_time",
+    "cumulative_traffic.timespan.duration",
+    "dst_endpoint.ip",
+    "dst_endpoint.port",
+    "src_endpoint.ip",
+    "src_endpoint.port",
+    "status",
+    "status_code",
+    "status_id",
+    "time",
+    "traffic.bytes",
+    "traffic.bytes_in",
+    "traffic.bytes_out",
+    "traffic.data_bytes_in",
+    "traffic.data_bytes_out",
+    "traffic.end_time",
+    "traffic.packets",
+    "traffic.packets_in",
+    "traffic.packets_out",
+    "traffic.start_time",
+    "traffic.timespan.duration"
+  ]
+}

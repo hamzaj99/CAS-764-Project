@@ -1,0 +1,12 @@
+{
+  "source_dataset": "company_profile_extract_023",
+  "target_dataset": "mediated_company_profile",
+  "mappings": [
+    {
+      "source_attribute": "annual_staff_avg",
+      "target_attribute": "employees",
+      "concept": "company employees",
+      "status": "established_concept_correspondence"
+    }
+  ]
+}

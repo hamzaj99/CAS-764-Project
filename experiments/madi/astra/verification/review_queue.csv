@@ -1,0 +1,33 @@
+case_id,model,compatibility_class,gate_status,reason
+case_004,gpt-6-astra,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.
+case_007,gpt-6-astra,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.
+case_015,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+case_016,gpt-6-astra,Repairable,needs_review,Grouping keys and non-overlap require a validated repair plan or human review.
+case_019,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_020,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_021,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_022,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_023,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_024,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_025,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+case_027,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_028,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+case_029,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+case_030,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+case_031,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+case_032,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_dbpedia_annual_income__revenue,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_dbpedia_headquarters__city,gpt-6-astra,Uncertain,needs_review,"Ambiguity exists, but the decision does not mark its relevant dimension uncertain."
+madi_dbpedia_keypeople_name__keypeople,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_dbpedia_nation__country,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_dbpedia_org_name__name,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_dbpedia_total_assets_val__assets,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_forbes_asset_value__assets,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_forbes_business_segment__industry,gpt-6-astra,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.; Evidence Builder reported a possible contradiction.; Focal descriptions do not explicitly match; meaning needs review.
+madi_forbes_company__name,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_forbes_region__country,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_forbes_sales_figure__revenue,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_fullcontact_attribute_2__name,gpt-6-astra,Repairable,needs_review,Representation transformation semantics require a checked plan or human review.
+madi_fullcontact_attribute_3__country,gpt-6-astra,Uncertain,needs_review,The cited uncertainty needs semantic inspection of the underlying inputs.
+madi_fullcontact_attribute_5__keypeople,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."
+madi_fullcontact_attribute_6__founded,gpt-6-astra,Incompatible,needs_review,"No narrow, machine-checkable proof of information loss; absence in a sample is insufficient."

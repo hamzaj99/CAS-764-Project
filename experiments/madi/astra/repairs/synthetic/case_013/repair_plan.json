@@ -1,0 +1,26 @@
+{
+  "mapping": {
+    "source_attribute": "sales_amount",
+    "target_attribute": "revenue"
+  },
+  "operations": [
+    {
+      "operation": "scope_filter",
+      "repair_step_index": 0,
+      "column": "channel",
+      "operator": "equals",
+      "values": [
+        "online"
+      ],
+      "input_column": "sales_amount",
+      "output_column": "revenue",
+      "reason": "Retain online rows, preserve company, and copy sales_amount to revenue. Each channel appears once per company, so filtering yields the required company grain.",
+      "evidence_paths": [
+        "source.attribute_metadata",
+        "source.representative_rows",
+        "source.selected_supporting_fields[0]",
+        "target.attribute_metadata"
+      ]
+    }
+  ]
+}

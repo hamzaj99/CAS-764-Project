@@ -1,0 +1,20 @@
+{
+  "case_id": "case_016",
+  "source_rows_before": 9,
+  "source_rows_after": 3,
+  "operations_executed": [
+    {
+      "operation": "aggregation",
+      "rows_before": 9,
+      "rows_after": 3
+    }
+  ],
+  "columns_created_or_modified": [
+    "revenue"
+  ],
+  "execution_status": "success",
+  "warnings": [
+    "Aggregation discarded columns: region, sales"
+  ],
+  "output_path": "/Users/hamza/Downloads/Project/experiments/final_v1/interim_repairs/qwen/synthetic/case_016/repaired.csv"
+}

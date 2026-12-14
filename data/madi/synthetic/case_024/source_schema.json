@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_024",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "global_peak",
+      "datatype": "number",
+      "description": "Maximum daily sales across all stores in fiscal 2013; store-level daily values were discarded.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "coarse aggregate",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

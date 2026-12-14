@@ -1,0 +1,20 @@
+{
+  "case_id": "case_019",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "scope",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "The source is a lossy summary of the required target value. Missing: Country breakdown",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "Country breakdown"
+  ],
+  "evidence_supporting_label": [
+    "Fiscal 2013 global sales for each company; regional detail was not retained.",
+    "Fiscal 2013 sales in Canada only.",
+    "source columns: company, global_sales"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

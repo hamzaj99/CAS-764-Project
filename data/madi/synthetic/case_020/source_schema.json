@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_020",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "sales_all",
+      "datatype": "number",
+      "description": "Fiscal 2013 sales across all channels; channel detail was discarded.",
+      "unit": "USD",
+      "scope": "all",
+      "aggregation": "",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "mapping": {
+    "source_attribute": "asset_balance",
+    "target_attribute": "assets"
+  },
+  "operations": [
+    {
+      "operation": "scope_filter",
+      "repair_step_index": 0,
+      "column": "division",
+      "operator": "equals",
+      "values": [
+        "consumer"
+      ],
+      "input_column": "asset_balance",
+      "output_column": "assets",
+      "reason": "Keep consumer division rows, retain company, and copy asset_balance unchanged to assets. Each division appears once per company, and both asset attributes measure fiscal 2013 assets in USD.",
+      "evidence_paths": [
+        "source.attribute_metadata",
+        "source.representative_rows",
+        "source.selected_supporting_fields[0]",
+        "target.attribute_metadata"
+      ]
+    }
+  ]
+}

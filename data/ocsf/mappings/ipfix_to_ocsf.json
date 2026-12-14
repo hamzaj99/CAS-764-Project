@@ -1,0 +1,118 @@
+{
+  "source_dataset": "ipfix",
+  "target_dataset": "ocsf_network_activity",
+  "mappings": [
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "destinationIPv4Address",
+      "target_attribute": "dst_endpoint.ip",
+      "mapping_basis": "Source definition: The IPv4 destination address in the IP packet header. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: destination network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "destinationIPv6Address",
+      "target_attribute": "dst_endpoint.ip",
+      "mapping_basis": "Source definition: The IPv6 destination address in the IP packet header. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: destination network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "destinationTransportPort",
+      "target_attribute": "dst_endpoint.port",
+      "mapping_basis": "Source definition: The destination port identifier in the transport protocol header. For transport protocols such as UDP, TCP, SCTP, and DCCP, this is the destination port number given in the respective header. This field MAY also be used for future transport protocols that have 16-bit destination port identifiers. Target definition: The port used for communication within the network connection. Shared concept: destination transport port. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_endpoint.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "flowDurationMilliseconds",
+      "target_attribute": "traffic.timespan.duration",
+      "mapping_basis": "Source definition: The difference in time between the first observed packet of this Flow and the last observed packet of this Flow. Target definition: The duration of the time span in milliseconds. Shared concept: duration of a network observation. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/timespan.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "flowEndMilliseconds",
+      "target_attribute": "traffic.end_time",
+      "mapping_basis": "Source definition: The absolute timestamp of the last packet of this Flow. Target definition: The end time of the observation or reporting period. Shared concept: end of an observation interval. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "flowId",
+      "target_attribute": "connection_info.uid",
+      "mapping_basis": "Source definition: An identifier of a Flow that is unique within an Observation Domain. This Information Element can be used to distinguish between different Flows if Flow Keys such as IP addresses and port numbers are not reported or are reported in separate records. Target definition: The unique identifier of the connection. Shared concept: flow/connection identifier. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_connection_info.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "flowStartMilliseconds",
+      "target_attribute": "traffic.start_time",
+      "mapping_basis": "Source definition: The absolute timestamp of the first packet of this Flow. Target definition: The start time of the observation or reporting period. Shared concept: start of an observation interval. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "octetDeltaCount",
+      "target_attribute": "traffic.bytes_out",
+      "mapping_basis": "Source definition: The number of octets since the previous report (if any) in incoming packets for this Flow at the Observation Point. The number of octets includes IP header(s) and IP payload. Target definition: The number of bytes sent from the source to the destination. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload. Shared concept: source-to-destination observation bytes. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "packetDeltaCount",
+      "target_attribute": "cumulative_traffic.packets",
+      "mapping_basis": "Source definition: The number of incoming packets since the previous report (if any) for this Flow at the Observation Point. Target definition: The total number of packets transferred in both directions (sum of packets_in and packets_out). Shared concept: bidirectional lifetime packets. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "packetDeltaCount",
+      "target_attribute": "traffic.packets_out",
+      "mapping_basis": "Source definition: The number of incoming packets since the previous report (if any) for this Flow at the Observation Point. Target definition: The number of packets sent from the source to the destination (outbound direction). Shared concept: source-to-destination observation packets. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "protocolIdentifier",
+      "target_attribute": "connection_info.protocol_num",
+      "mapping_basis": "Source definition: The value of the protocol number in the IP packet header. The protocol number identifies the IP packet payload type. Protocol numbers are defined in the IANA Protocol Numbers registry. In Internet Protocol version 4 (IPv4), this is carried in the Protocol field. In Internet Protocol version 6 (IPv6), this is carried in the Next Header field in the last extension header of the packet. Target definition: The IP protocol number, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>6</code> for TCP and <code>17</code> for UDP. Shared concept: IANA IP protocol number. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_connection_info.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "sourceIPv4Address",
+      "target_attribute": "src_endpoint.ip",
+      "mapping_basis": "Source definition: The IPv4 source address in the IP packet header. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: source network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "sourceIPv6Address",
+      "target_attribute": "src_endpoint.ip",
+      "mapping_basis": "Source definition: The IPv6 source address in the IP packet header. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: source network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "ipfix",
+      "source_attribute": "sourceTransportPort",
+      "target_attribute": "src_endpoint.port",
+      "mapping_basis": "Source definition: The source port identifier in the transport protocol header. For transport protocols such as UDP, TCP, SCTP, and DCCP, this is the source port number given in the respective header. This field MAY also be used for future transport protocols that have 16-bit source port identifiers. Target definition: The port used for communication within the network connection. Shared concept: source transport port. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://www.iana.org/assignments/ipfix/ipfix-information-elements.csv",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_endpoint.json"
+    }
+  ]
+}

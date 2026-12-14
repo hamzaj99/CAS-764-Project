@@ -1,0 +1,67 @@
+{
+  "by_subset": {
+    "madi": {
+      "by_class": {
+        "Direct": {
+          "needs_review": 1,
+          "verified": 3
+        },
+        "Incompatible": {
+          "needs_review": 6
+        },
+        "Repairable": {
+          "needs_review": 1
+        },
+        "Uncertain": {
+          "needs_review": 7,
+          "verified": 3
+        }
+      },
+      "dataset": "madi",
+      "model": "gpt-6-astra",
+      "note": "Development verification only; no gold labels or inference used.",
+      "status_counts": {
+        "needs_review": 15,
+        "rejected": 0,
+        "verified": 6
+      },
+      "total": 21
+    },
+    "synthetic": {
+      "by_class": {
+        "Direct": {
+          "needs_review": 2,
+          "verified": 6
+        },
+        "Incompatible": {
+          "needs_review": 8,
+          "verified": 2
+        },
+        "Repairable": {
+          "needs_review": 1,
+          "verified": 6
+        },
+        "Uncertain": {
+          "needs_review": 6,
+          "verified": 1
+        }
+      },
+      "dataset": "synthetic",
+      "model": "gpt-6-astra",
+      "note": "Development verification only; no gold labels or inference used.",
+      "status_counts": {
+        "needs_review": 17,
+        "rejected": 0,
+        "verified": 15
+      },
+      "total": 32
+    }
+  },
+  "dataset": "madi53",
+  "status_counts": {
+    "needs_review": 32,
+    "rejected": 0,
+    "verified": 21
+  },
+  "total": 53
+}

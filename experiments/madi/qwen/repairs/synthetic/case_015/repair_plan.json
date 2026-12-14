@@ -1,0 +1,30 @@
+{
+  "mapping": {
+    "source_attribute": "sales",
+    "target_attribute": "revenue"
+  },
+  "operations": [
+    {
+      "operation": "aggregation",
+      "repair_step_index": 0,
+      "input_column": "sales",
+      "output_column": "revenue",
+      "group_by": [
+        "company",
+        "year"
+      ],
+      "operator": "sum",
+      "reason": "Sum monthly sales components by company and fiscal year to produce annual revenue. Source metadata explicitly confirms that component rows partition the full annual total without overlap.",
+      "evidence_paths": [
+        "source.attribute_metadata.description",
+        "source.attribute_metadata.aggregation",
+        "source.repair_relevant_observations.component_rows_observed",
+        "source.repair_relevant_observations.possible_grouping_fields",
+        "source.schema_columns",
+        "target.attribute_metadata.description",
+        "target.attribute_metadata.aggregation",
+        "target.schema_columns"
+      ]
+    }
+  ]
+}

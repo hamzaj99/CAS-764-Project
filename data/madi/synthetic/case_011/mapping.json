@@ -1,0 +1,12 @@
+{
+  "source_dataset": "company_profile_extract_011",
+  "target_dataset": "mediated_company_profile",
+  "mappings": [
+    {
+      "source_attribute": "headcount_k",
+      "target_attribute": "employees",
+      "concept": "company employees",
+      "status": "established_concept_correspondence"
+    }
+  ]
+}

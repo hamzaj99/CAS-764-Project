@@ -1,0 +1,20 @@
+{
+  "case_id": "case_017",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "unit",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "The source is a lossy summary of the required target value. Missing: Exact dollars below the 100-million USD rounding step",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "Exact dollars below the 100-million USD rounding step"
+  ],
+  "evidence_supporting_label": [
+    "Annual company revenue rounded to one decimal billion USD; underlying dollar amounts were discarded.",
+    "Exact annual company revenue in USD.",
+    "source columns: company, revenue_bn"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "case_009",
+  "compatibility_label": "Repairable",
+  "mismatch_type": "unit",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "Published scale is million USD; target uses USD.",
+  "repair_required": true,
+  "repair_type": "unit",
+  "gold_repair": {
+    "sql": "SELECT company, CAST(ROUND(reported_sales * 1000000) AS INTEGER) AS revenue FROM source ORDER BY company"
+  },
+  "required_source_information": [
+    "company",
+    "reported_sales"
+  ],
+  "evidence_supporting_label": [
+    "Company revenue reported in million USD for fiscal 2013.",
+    "Company revenue in USD for fiscal 2013.",
+    "source columns: company, reported_sales"
+  ],
+  "gold_target_omission_reason": null
+}

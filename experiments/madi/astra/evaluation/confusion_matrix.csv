@@ -1,0 +1,5 @@
+gold_class,Direct,Repairable,Incompatible,Uncertain
+Direct,11,0,0,0
+Repairable,0,8,0,6
+Incompatible,0,0,9,1
+Uncertain,1,0,7,10

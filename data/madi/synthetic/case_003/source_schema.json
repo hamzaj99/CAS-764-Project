@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_003",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "home_sales",
+      "datatype": "number",
+      "description": "Sales for Canadian operations in fiscal 2013",
+      "unit": "USD",
+      "scope": "Canada",
+      "aggregation": "same grain",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

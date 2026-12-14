@@ -1,0 +1,18 @@
+{
+  "case_id": "case_027",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "unit",
+  "source_concept": "company assets",
+  "target_concept": "company assets",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: Rows may use different scales, but version identifier is absent.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Total company assets; early and late exports were merged without preserving the export version.",
+    "Total assets in USD.",
+    "source columns: company, book_value"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

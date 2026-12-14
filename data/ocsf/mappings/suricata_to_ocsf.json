@@ -1,0 +1,134 @@
+{
+  "source_dataset": "suricata",
+  "target_dataset": "ocsf_network_activity",
+  "mappings": [
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "app_proto",
+      "target_attribute": "app_protocol_name",
+      "mapping_basis": "Source definition: Detected application protocol name. Target definition: The application-layer (Layer 7) protocol name identified by deep packet inspection or packet parsing (e.g., <code>https</code>, <code>quic</code>, <code>ssh</code>, <code>dns</code>), expressed as an IANA-registered service name from the IANA Service Name and Transport Protocol Port Number Registry.\n\n<p><b>Note:</b> Port numbers alone are not always a reliable indicator of the actual application protocol in use.</p> Shared concept: application protocol name. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/network/network.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "dest_ip",
+      "target_attribute": "dst_endpoint.ip",
+      "mapping_basis": "Source definition: Destination IP address of the EVE flow record. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: destination network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "dest_port",
+      "target_attribute": "dst_endpoint.port",
+      "mapping_basis": "Source definition: Destination transport port of the EVE flow record. Target definition: The port used for communication within the network connection. Shared concept: destination transport port. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_endpoint.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.age",
+      "target_attribute": "traffic.timespan.duration",
+      "mapping_basis": "Source definition: Duration of the flow as reported in the EVE record. Target definition: The duration of the time span in milliseconds. Shared concept: duration of a network observation. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/timespan.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.bytes_toclient",
+      "target_attribute": "cumulative_traffic.bytes_in",
+      "mapping_basis": "Source definition: Total byte count to client; documentation does not specify protocol-layer counting basis. Target definition: The number of bytes sent from the destination to the source. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload. Shared concept: cumulative traffic bytes in. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.end",
+      "target_attribute": "traffic.end_time",
+      "mapping_basis": "Source definition: Date and time of flow end, last seen packet. Target definition: The end time of the observation or reporting period. Shared concept: end of an observation interval. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.pkts_toclient",
+      "target_attribute": "cumulative_traffic.packets_in",
+      "mapping_basis": "Source definition: Total packets to client. Target definition: The number of packets sent from the destination to the source (inbound direction). Shared concept: cumulative traffic packets in. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.pkts_toserver",
+      "target_attribute": "cumulative_traffic.packets",
+      "mapping_basis": "Source definition: Total packets to server, including bypassed packets. Target definition: The total number of packets transferred in both directions (sum of packets_in and packets_out). Shared concept: bidirectional lifetime packets. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.pkts_toserver",
+      "target_attribute": "cumulative_traffic.packets_out",
+      "mapping_basis": "Source definition: Total packets to server, including bypassed packets. Target definition: The number of packets sent from the source to the destination (outbound direction). Shared concept: source-to-destination lifetime packets. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.start",
+      "target_attribute": "traffic.start_time",
+      "mapping_basis": "Source definition: Date and time of flow start. Target definition: The start time of the observation or reporting period. Shared concept: start of an observation interval. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow.state",
+      "target_attribute": "activity_id",
+      "mapping_basis": "Source definition: Flow state, including new, established, closed, bypassed. Target definition: The normalized identifier of the activity that triggered the event. Each event class defines its own set of activity values. Use <code>0</code> (Unknown) when the activity cannot be determined. Use <code>99</code> (Other) when the activity does not match any defined value, in which case <code>activity_name</code> must be populated with the source-specific label. Shared concept: network activity kind. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/network/network_activity.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "flow_id",
+      "target_attribute": "connection_info.uid",
+      "mapping_basis": "Source definition: ID correlating EVE records of the same flow. Target definition: The unique identifier of the connection. Shared concept: flow/connection identifier. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_connection_info.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "proto",
+      "target_attribute": "connection_info.protocol_name",
+      "mapping_basis": "Source definition: Network protocol name in the EVE record. Target definition: The IP protocol name in lowercase, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>tcp</code> or <code>udp</code>. Shared concept: transport protocol name. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_connection_info.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "src_ip",
+      "target_attribute": "src_endpoint.ip",
+      "mapping_basis": "Source definition: Source IP address of the EVE flow record. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: source network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "src_port",
+      "target_attribute": "src_endpoint.port",
+      "mapping_basis": "Source definition: Source transport port of the EVE flow record. Target definition: The port used for communication within the network connection. Shared concept: source transport port. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_endpoint.json"
+    },
+    {
+      "source_dataset": "suricata",
+      "source_attribute": "timestamp",
+      "target_attribute": "time",
+      "mapping_basis": "Source definition: Timestamp of the EVE event record. Target definition: The primary timestamp of the event - when the activity actually occurred at the source. This does not capture when the event record was created or serialized by the source system; for event lifecycle timestamps such as ingestion and processing, use <code>metadata.logged_time</code> and <code>metadata.processed_time</code> respectively, or the equivalent attributes in the <code>metadata.loggers</code> array when recording pipeline stages. For aggregate events (<code>count</code> &gt; 1), set this to <code>start_time</code> (the earliest OCSF <code>time</code> in the aggregate) to preserve causal ordering and consistent timeline alignment. Note: finding classes redefine <code>time</code> as the finding creation time rather than the activity occurrence time. This <b>must</b> be a UTC epoch value in milliseconds (e.g., <code>1776881335332</code>). Mappers should use the most precise and authoritative timestamp available from the source. Shared concept: event/observation time. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/base_event.json"
+    }
+  ]
+}

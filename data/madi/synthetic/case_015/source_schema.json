@@ -1,0 +1,46 @@
+{
+  "dataset": "company_profile_extract_015",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "year",
+      "datatype": "number",
+      "description": "Fiscal year represented by the record.",
+      "unit": "year",
+      "scope": "",
+      "aggregation": "grouping key",
+      "temporal_interpretation": "fiscal year",
+      "qualifiers": ""
+    },
+    {
+      "name": "month",
+      "datatype": "string",
+      "description": "Month category represented by the record.",
+      "unit": "string",
+      "scope": "",
+      "aggregation": "category key",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "sales",
+      "datatype": "number",
+      "description": "Monthly company sales in USD; rows partition the full annual total without overlap.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "component",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "case_032",
+  "compatibility_label": "Uncertain",
+  "mismatch_type": "aggregation",
+  "source_concept": "company employees",
+  "target_concept": "company employees",
+  "reason": "Evidence does not select one safe compatibility interpretation. Ambiguity: Statistic may be a year-end snapshot or a period average.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Published staff statistic for fiscal 2013; calculation method is not specified.",
+    "Average employee count over fiscal 2013.",
+    "source columns: company, staff_stat"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

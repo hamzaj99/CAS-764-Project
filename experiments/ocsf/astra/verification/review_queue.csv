@@ -1,0 +1,6 @@
+case_id,model,compatibility_class,gate_status,reason
+ocsf_016,gpt-6-astra,Uncertain,needs_review,"Ambiguity exists, but the decision does not mark its relevant dimension uncertain."
+ocsf_021,gpt-6-astra,Incompatible,needs_review,Missing timezone policy does not establish irreversible loss.
+ocsf_022,gpt-6-astra,Direct,needs_review,Unit metadata is missing or cannot be compared exactly.; Focal descriptions do not explicitly match; meaning needs review.
+ocsf_024,gpt-6-astra,Incompatible,needs_review,"Information loss is explicit, but the decision names a different mismatch dimension."
+ocsf_032,gpt-6-astra,Repairable,rejected,An undocumented source code has no evidenced mapping to the target outcome.

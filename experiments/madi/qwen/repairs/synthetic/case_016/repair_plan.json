@@ -1,0 +1,30 @@
+{
+  "mapping": {
+    "source_attribute": "sales",
+    "target_attribute": "revenue"
+  },
+  "operations": [
+    {
+      "operation": "aggregation",
+      "repair_step_index": 0,
+      "input_column": "sales",
+      "output_column": "revenue",
+      "group_by": [
+        "company",
+        "year"
+      ],
+      "operator": "sum",
+      "reason": "Sum non-overlapping regional sales components for each company and fiscal year to produce annual revenue across all regions.",
+      "evidence_paths": [
+        "source.attribute_metadata.description",
+        "source.attribute_metadata.aggregation",
+        "source.selected_supporting_fields[0].attribute_metadata",
+        "source.selected_supporting_fields[1].attribute_metadata",
+        "source.selected_supporting_fields[2].attribute_metadata",
+        "source.repair_relevant_observations.component_rows_observed",
+        "target.attribute_metadata.description",
+        "target.attribute_metadata.aggregation"
+      ]
+    }
+  ]
+}

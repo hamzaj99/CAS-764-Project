@@ -1,0 +1,24 @@
+{
+  "mapping": {
+    "source_attribute": "book_assets",
+    "target_attribute": "assets"
+  },
+  "operations": [
+    {
+      "operation": "unit_conversion",
+      "repair_step_index": 0,
+      "input_column": "book_assets",
+      "output_column": "assets",
+      "factor": 1000000000.0,
+      "source_unit": "billion USD",
+      "target_unit": "USD",
+      "reason": "Multiply source company assets by 1,000,000,000 to convert billion USD to USD.",
+      "evidence_paths": [
+        "source.attribute_metadata.unit",
+        "target.attribute_metadata.unit",
+        "source.attribute_metadata.description",
+        "target.attribute_metadata.description"
+      ]
+    }
+  ]
+}

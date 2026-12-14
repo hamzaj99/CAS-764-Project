@@ -1,0 +1,158 @@
+{
+  "source_dataset": "zeek",
+  "target_dataset": "ocsf_network_activity",
+  "mappings": [
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "conn_state",
+      "target_attribute": "activity_id",
+      "mapping_basis": "Source definition: Zeek connection-state code such as S0, SF, REJ, RSTO. Target definition: The normalized identifier of the activity that triggered the event. Each event class defines its own set of activity values. Use <code>0</code> (Unknown) when the activity cannot be determined. Use <code>99</code> (Other) when the activity does not match any defined value, in which case <code>activity_name</code> must be populated with the source-specific label. Shared concept: network activity kind. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/network/network_activity.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "conn_state",
+      "target_attribute": "status_code",
+      "mapping_basis": "Source definition: Zeek connection-state code such as S0, SF, REJ, RSTO. Target definition: The source-specific status or error code as reported by the event source. For example, a Windows logon failure code (<code>0x18</code>), an HTTP response code (<code>403</code>), or an AWS API error code. This preserves the original code for detailed troubleshooting beyond what <code>status_id</code> conveys. Shared concept: source event state code. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/base_event.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "conn_state",
+      "target_attribute": "status_id",
+      "mapping_basis": "Source definition: Zeek connection-state code such as S0, SF, REJ, RSTO. Target definition: The normalized status of the event outcome. Use this family of attributes to convey the outcome of the activity described by the event. Producers should map their source outcome to <code>1</code> (Success) or <code>2</code> (Failure). Use <code>0</code> (Unknown) when the outcome cannot be determined, and <code>99</code> (Other) with a populated <code>status</code> string when the source value does not map cleanly. Shared concept: network outcome. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/base_event.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "duration",
+      "target_attribute": "traffic.timespan.duration",
+      "mapping_basis": "Source definition: Duration of the connection, excluding trailing nonproductive TCP packets after a direction closes. Target definition: The duration of the time span in milliseconds. Shared concept: duration of a network observation. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/timespan.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "id.orig_h",
+      "target_attribute": "src_endpoint.ip",
+      "mapping_basis": "Source definition: Originator IP address in the connection endpoint tuple. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: source network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "id.orig_p",
+      "target_attribute": "src_endpoint.port",
+      "mapping_basis": "Source definition: Originator transport port in the connection endpoint tuple. Target definition: The port used for communication within the network connection. Shared concept: source transport port. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_endpoint.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "id.resp_h",
+      "target_attribute": "dst_endpoint.ip",
+      "mapping_basis": "Source definition: Responder IP address in the connection endpoint tuple. Target definition: The IP address of the endpoint, in either IPv4 or IPv6 format. Shared concept: destination network address. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/endpoint.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "id.resp_p",
+      "target_attribute": "dst_endpoint.port",
+      "mapping_basis": "Source definition: Responder transport port in the connection endpoint tuple. Target definition: The port used for communication within the network connection. Shared concept: destination transport port. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_endpoint.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "orig_bytes",
+      "target_attribute": "cumulative_traffic.data_bytes_out",
+      "mapping_basis": "Source definition: Payload bytes sent by originator; TCP value derives from sequence numbers and may be inaccurate. Target definition: The number of data bytes sent from the source to the destination. Counts the data carried by the Layer 4 (Transport Layer) protocol, excluding the IP header and the transport header (such as TCP, UDP, etc.). Not applicable to protocols carried directly over IP without a transport header, such as ICMP, ICMPv6, IGMP, GRE, ESP and OSPF: leave it unset for those flows, whose bytes are counted by <code>bytes</code>, <code>bytes_in</code> and <code>bytes_out</code>. Shared concept: cumulative traffic data bytes out. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "orig_ip_bytes",
+      "target_attribute": "cumulative_traffic.bytes",
+      "mapping_basis": "Source definition: IP-level bytes sent by originator, from IP total_length; present when connection-size analyzer enabled. Target definition: The total number of bytes transferred in both directions (sum of <code>bytes_in</code> and <code>bytes_out</code>). Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload. Shared concept: bidirectional lifetime bytes. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "orig_ip_bytes",
+      "target_attribute": "cumulative_traffic.bytes_out",
+      "mapping_basis": "Source definition: IP-level bytes sent by originator, from IP total_length; present when connection-size analyzer enabled. Target definition: The number of bytes sent from the source to the destination. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload. Shared concept: source-to-destination flow bytes. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "orig_pkts",
+      "target_attribute": "cumulative_traffic.packets_out",
+      "mapping_basis": "Source definition: Packets sent by originator; present when connection-size analyzer is enabled. Target definition: The number of packets sent from the source to the destination (outbound direction). Shared concept: source-to-destination lifetime packets. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "proto",
+      "target_attribute": "connection_info.protocol_name",
+      "mapping_basis": "Source definition: Transport-layer protocol of the connection. Target definition: The IP protocol name in lowercase, as defined by the Internet Assigned Numbers Authority (IANA). For example: <code>tcp</code> or <code>udp</code>. Shared concept: transport protocol name. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_connection_info.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "resp_bytes",
+      "target_attribute": "cumulative_traffic.data_bytes_in",
+      "mapping_basis": "Source definition: Payload bytes sent by responder. Target definition: The number of data bytes sent from the destination to the source. Counts the data carried by the Layer 4 (Transport Layer) protocol, excluding the IP header and the transport header (such as TCP, UDP, etc.). Not applicable to protocols carried directly over IP without a transport header, such as ICMP, ICMPv6, IGMP, GRE, ESP and OSPF: leave it unset for those flows, whose bytes are counted by <code>bytes</code>, <code>bytes_in</code> and <code>bytes_out</code>. Shared concept: cumulative traffic data bytes in. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "resp_ip_bytes",
+      "target_attribute": "cumulative_traffic.bytes_in",
+      "mapping_basis": "Source definition: IP-level bytes sent by responder; present when connection-size analyzer enabled. Target definition: The number of bytes sent from the destination to the source. Counts bytes in Layer 3 (Network Layer) packets, including IP header and payload. Shared concept: cumulative traffic bytes in. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "resp_pkts",
+      "target_attribute": "cumulative_traffic.packets_in",
+      "mapping_basis": "Source definition: Packets sent by responder; present when connection-size analyzer is enabled. Target definition: The number of packets sent from the destination to the source (inbound direction). Shared concept: cumulative traffic packets in. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_traffic.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "service",
+      "target_attribute": "app_protocol_name",
+      "mapping_basis": "Source definition: Comma-separated confirmed application protocols; a minus prefix marks dropped services. Target definition: The application-layer (Layer 7) protocol name identified by deep packet inspection or packet parsing (e.g., <code>https</code>, <code>quic</code>, <code>ssh</code>, <code>dns</code>), expressed as an IANA-registered service name from the IANA Service Name and Transport Protocol Port Number Registry.\n\n<p><b>Note:</b> Port numbers alone are not always a reliable indicator of the actual application protocol in use.</p> Shared concept: application protocol name. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/network/network.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "ts",
+      "target_attribute": "time",
+      "mapping_basis": "Source definition: Time of the first packet. Target definition: The primary timestamp of the event - when the activity actually occurred at the source. This does not capture when the event record was created or serialized by the source system; for event lifecycle timestamps such as ingestion and processing, use <code>metadata.logged_time</code> and <code>metadata.processed_time</code> respectively, or the equivalent attributes in the <code>metadata.loggers</code> array when recording pipeline stages. For aggregate events (<code>count</code> &gt; 1), set this to <code>start_time</code> (the earliest OCSF <code>time</code> in the aggregate) to preserve causal ordering and consistent timeline alignment. Note: finding classes redefine <code>time</code> as the finding creation time rather than the activity occurrence time. This <b>must</b> be a UTC epoch value in milliseconds (e.g., <code>1776881335332</code>). Mappers should use the most precise and authoritative timestamp available from the source. Shared concept: event/observation time. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/events/base_event.json"
+    },
+    {
+      "source_dataset": "zeek",
+      "source_attribute": "uid",
+      "target_attribute": "connection_info.uid",
+      "mapping_basis": "Source definition: Unique identifier of the connection. Target definition: The unique identifier of the connection. Shared concept: flow/connection identifier. This asserts conceptual overlap only, not value-level compatibility.",
+      "source_reference": "https://docs.zeek.org/en/v9.0.0/scripts/base/protocols/conn/main.zeek.html",
+      "target_reference": "https://github.com/ocsf/ocsf-schema/tree/2c75d30c3fff4ff0b5cf0e69754211445106716e/objects/network_connection_info.json"
+    }
+  ]
+}

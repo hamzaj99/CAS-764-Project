@@ -1,0 +1,25 @@
+{
+  "case_id": "case_015",
+  "compatibility_label": "Repairable",
+  "mismatch_type": "aggregation",
+  "source_concept": "company revenue",
+  "target_concept": "company revenue",
+  "reason": "All source components and grouping keys are present.",
+  "repair_required": true,
+  "repair_type": "aggregation",
+  "gold_repair": {
+    "sql": "SELECT company, year, SUM(sales) AS revenue FROM source GROUP BY company, year ORDER BY company, year"
+  },
+  "required_source_information": [
+    "company",
+    "year",
+    "month",
+    "sales"
+  ],
+  "evidence_supporting_label": [
+    "Monthly company sales in USD; rows partition the full annual total without overlap.",
+    "Total company revenue in USD for fiscal 2013 across all months.",
+    "source columns: company, year, month, sales"
+  ],
+  "gold_target_omission_reason": null
+}

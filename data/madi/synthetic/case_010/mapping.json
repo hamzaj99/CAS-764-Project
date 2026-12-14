@@ -1,0 +1,12 @@
+{
+  "source_dataset": "company_profile_extract_010",
+  "target_dataset": "mediated_company_profile",
+  "mappings": [
+    {
+      "source_attribute": "book_assets",
+      "target_attribute": "assets",
+      "concept": "company assets",
+      "status": "established_concept_correspondence"
+    }
+  ]
+}

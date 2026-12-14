@@ -1,0 +1,742 @@
+{
+  "abstention_rate": 0.32075471698113206,
+  "accuracy": 0.7169811320754716,
+  "by_source_dataset": {
+    "dbpedia": {
+      "abstention_rate": 0.6666666666666666,
+      "accuracy": 0.4444444444444444,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 1,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 1
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 2
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 2,
+          "Repairable": 0,
+          "Uncertain": 3
+        }
+      },
+      "correct_cases": 4,
+      "gold_class_counts": {
+        "Direct": 1,
+        "Incompatible": 1,
+        "Repairable": 2,
+        "Uncertain": 5
+      },
+      "macro_f1": 0.38636363636363635,
+      "macro_precision": 0.375,
+      "macro_recall": 0.4,
+      "misclassified_cases": [
+        {
+          "case_id": "madi_dbpedia_annual_income__revenue",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_keypeople_name__keypeople",
+          "gold_class": "Incompatible",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_nation__country",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_org_name__name",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_total_assets_val__assets",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Repairable": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Uncertain": {
+          "f1": 0.5454545454545454,
+          "precision": 0.5,
+          "recall": 0.6
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 1,
+        "Incompatible": 2,
+        "Repairable": 0,
+        "Uncertain": 6
+      },
+      "total_cases": 9,
+      "verification": {
+        "automatic_coverage": 0.3333333333333333,
+        "correct_among_verified": 3,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 6,
+        "rejected": 0,
+        "verified": 3,
+        "verified_accuracy": 1.0
+      }
+    },
+    "forbes": {
+      "abstention_rate": 0.3333333333333333,
+      "accuracy": 0.16666666666666666,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 1,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 2
+        },
+        "Uncertain": {
+          "Direct": 1,
+          "Incompatible": 2,
+          "Repairable": 0,
+          "Uncertain": 0
+        }
+      },
+      "correct_cases": 1,
+      "gold_class_counts": {
+        "Direct": 1,
+        "Incompatible": 0,
+        "Repairable": 2,
+        "Uncertain": 3
+      },
+      "macro_f1": 0.16666666666666666,
+      "macro_precision": 0.125,
+      "macro_recall": 0.25,
+      "misclassified_cases": [
+        {
+          "case_id": "madi_forbes_asset_value__assets",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_business_segment__industry",
+          "gold_class": "Uncertain",
+          "predicted_class": "Direct",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_company__name",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_region__country",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_sales_figure__revenue",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Repairable": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "Uncertain": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 2,
+        "Incompatible": 2,
+        "Repairable": 0,
+        "Uncertain": 2
+      },
+      "total_cases": 6,
+      "verification": {
+        "automatic_coverage": 0.16666666666666666,
+        "correct_among_verified": 1,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 5,
+        "rejected": 0,
+        "verified": 1,
+        "verified_accuracy": 1.0
+      }
+    },
+    "fullcontact": {
+      "abstention_rate": 0.3333333333333333,
+      "accuracy": 0.6666666666666666,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 1,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 1,
+          "Uncertain": 1
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 1
+        }
+      },
+      "correct_cases": 4,
+      "gold_class_counts": {
+        "Direct": 1,
+        "Incompatible": 1,
+        "Repairable": 2,
+        "Uncertain": 2
+      },
+      "macro_f1": 0.7083333333333333,
+      "macro_precision": 0.75,
+      "macro_recall": 0.75,
+      "misclassified_cases": [
+        {
+          "case_id": "madi_fullcontact_attribute_3__country",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_fullcontact_attribute_6__founded",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "Uncertain": {
+          "f1": 0.5,
+          "precision": 0.5,
+          "recall": 0.5
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 1,
+        "Incompatible": 2,
+        "Repairable": 1,
+        "Uncertain": 2
+      },
+      "total_cases": 6,
+      "verification": {
+        "automatic_coverage": 0.3333333333333333,
+        "correct_among_verified": 2,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 4,
+        "rejected": 0,
+        "verified": 2,
+        "verified_accuracy": 1.0
+      }
+    }
+  },
+  "by_subset": {
+    "original_madi": {
+      "abstention_rate": 0.47619047619047616,
+      "accuracy": 0.42857142857142855,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 3,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 1,
+          "Repairable": 0,
+          "Uncertain": 1
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 1,
+          "Uncertain": 5
+        },
+        "Uncertain": {
+          "Direct": 1,
+          "Incompatible": 5,
+          "Repairable": 0,
+          "Uncertain": 4
+        }
+      },
+      "correct_cases": 9,
+      "gold_class_counts": {
+        "Direct": 3,
+        "Incompatible": 2,
+        "Repairable": 6,
+        "Uncertain": 10
+      },
+      "macro_f1": 0.44821428571428573,
+      "macro_precision": 0.5791666666666667,
+      "macro_recall": 0.5166666666666667,
+      "misclassified_cases": [
+        {
+          "case_id": "madi_dbpedia_annual_income__revenue",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_keypeople_name__keypeople",
+          "gold_class": "Incompatible",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_nation__country",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_org_name__name",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_dbpedia_total_assets_val__assets",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_asset_value__assets",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_business_segment__industry",
+          "gold_class": "Uncertain",
+          "predicted_class": "Direct",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_company__name",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_region__country",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_forbes_sales_figure__revenue",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_fullcontact_attribute_3__country",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "madi_fullcontact_attribute_6__founded",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 0.8571428571428571,
+          "precision": 0.75,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.25,
+          "precision": 0.16666666666666666,
+          "recall": 0.5
+        },
+        "Repairable": {
+          "f1": 0.2857142857142857,
+          "precision": 1.0,
+          "recall": 0.16666666666666666
+        },
+        "Uncertain": {
+          "f1": 0.4000000000000001,
+          "precision": 0.4,
+          "recall": 0.4
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 4,
+        "Incompatible": 6,
+        "Repairable": 1,
+        "Uncertain": 10
+      },
+      "total_cases": 21,
+      "verification": {
+        "automatic_coverage": 0.2857142857142857,
+        "correct_among_verified": 6,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 15,
+        "rejected": 0,
+        "verified": 6,
+        "verified_accuracy": 1.0
+      }
+    },
+    "synthetic_extension": {
+      "abstention_rate": 0.21875,
+      "accuracy": 0.90625,
+      "confusion_matrix": {
+        "Direct": {
+          "Direct": 8,
+          "Incompatible": 0,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Incompatible": {
+          "Direct": 0,
+          "Incompatible": 8,
+          "Repairable": 0,
+          "Uncertain": 0
+        },
+        "Repairable": {
+          "Direct": 0,
+          "Incompatible": 0,
+          "Repairable": 7,
+          "Uncertain": 1
+        },
+        "Uncertain": {
+          "Direct": 0,
+          "Incompatible": 2,
+          "Repairable": 0,
+          "Uncertain": 6
+        }
+      },
+      "correct_cases": 29,
+      "gold_class_counts": {
+        "Direct": 8,
+        "Incompatible": 8,
+        "Repairable": 8,
+        "Uncertain": 8
+      },
+      "macro_f1": 0.9055555555555556,
+      "macro_precision": 0.9142857142857143,
+      "macro_recall": 0.90625,
+      "misclassified_cases": [
+        {
+          "case_id": "case_015",
+          "gold_class": "Repairable",
+          "predicted_class": "Uncertain",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "case_027",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        },
+        {
+          "case_id": "case_030",
+          "gold_class": "Uncertain",
+          "predicted_class": "Incompatible",
+          "verification_status": "needs_review"
+        }
+      ],
+      "per_class": {
+        "Direct": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Incompatible": {
+          "f1": 0.888888888888889,
+          "precision": 0.8,
+          "recall": 1.0
+        },
+        "Repairable": {
+          "f1": 0.9333333333333333,
+          "precision": 1.0,
+          "recall": 0.875
+        },
+        "Uncertain": {
+          "f1": 0.7999999999999999,
+          "precision": 0.8571428571428571,
+          "recall": 0.75
+        }
+      },
+      "predicted_class_counts": {
+        "Direct": 8,
+        "Incompatible": 10,
+        "Repairable": 7,
+        "Uncertain": 7
+      },
+      "total_cases": 32,
+      "verification": {
+        "automatic_coverage": 0.46875,
+        "correct_among_verified": 15,
+        "incorrect_rejected_case_ids": [],
+        "incorrect_verified_case_ids": [],
+        "needs_review": 17,
+        "rejected": 0,
+        "verified": 15,
+        "verified_accuracy": 1.0
+      }
+    }
+  },
+  "confusion_matrix": {
+    "Direct": {
+      "Direct": 11,
+      "Incompatible": 0,
+      "Repairable": 0,
+      "Uncertain": 0
+    },
+    "Incompatible": {
+      "Direct": 0,
+      "Incompatible": 9,
+      "Repairable": 0,
+      "Uncertain": 1
+    },
+    "Repairable": {
+      "Direct": 0,
+      "Incompatible": 0,
+      "Repairable": 8,
+      "Uncertain": 6
+    },
+    "Uncertain": {
+      "Direct": 1,
+      "Incompatible": 7,
+      "Repairable": 0,
+      "Uncertain": 10
+    }
+  },
+  "correct_cases": 38,
+  "gold_class_counts": {
+    "Direct": 11,
+    "Incompatible": 10,
+    "Repairable": 14,
+    "Uncertain": 18
+  },
+  "macro_f1": 0.7368826825348564,
+  "macro_precision": 0.7668504901960784,
+  "macro_recall": 0.7567460317460317,
+  "misclassified_cases": [
+    {
+      "case_id": "case_015",
+      "gold_class": "Repairable",
+      "predicted_class": "Uncertain",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "case_027",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "case_030",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_dbpedia_annual_income__revenue",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_dbpedia_keypeople_name__keypeople",
+      "gold_class": "Incompatible",
+      "predicted_class": "Uncertain",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_dbpedia_nation__country",
+      "gold_class": "Repairable",
+      "predicted_class": "Uncertain",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_dbpedia_org_name__name",
+      "gold_class": "Repairable",
+      "predicted_class": "Uncertain",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_dbpedia_total_assets_val__assets",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_forbes_asset_value__assets",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_forbes_business_segment__industry",
+      "gold_class": "Uncertain",
+      "predicted_class": "Direct",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_forbes_company__name",
+      "gold_class": "Repairable",
+      "predicted_class": "Uncertain",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_forbes_region__country",
+      "gold_class": "Repairable",
+      "predicted_class": "Uncertain",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_forbes_sales_figure__revenue",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_fullcontact_attribute_3__country",
+      "gold_class": "Repairable",
+      "predicted_class": "Uncertain",
+      "verification_status": "needs_review"
+    },
+    {
+      "case_id": "madi_fullcontact_attribute_6__founded",
+      "gold_class": "Uncertain",
+      "predicted_class": "Incompatible",
+      "verification_status": "needs_review"
+    }
+  ],
+  "per_class": {
+    "Direct": {
+      "f1": 0.9565217391304348,
+      "precision": 0.9166666666666666,
+      "recall": 1.0
+    },
+    "Incompatible": {
+      "f1": 0.6923076923076923,
+      "precision": 0.5625,
+      "recall": 0.9
+    },
+    "Repairable": {
+      "f1": 0.7272727272727273,
+      "precision": 1.0,
+      "recall": 0.5714285714285714
+    },
+    "Uncertain": {
+      "f1": 0.5714285714285715,
+      "precision": 0.5882352941176471,
+      "recall": 0.5555555555555556
+    }
+  },
+  "predicted_class_counts": {
+    "Direct": 12,
+    "Incompatible": 16,
+    "Repairable": 8,
+    "Uncertain": 17
+  },
+  "total_cases": 53,
+  "verification": {
+    "automatic_coverage": 0.39622641509433965,
+    "correct_among_verified": 21,
+    "incorrect_rejected_case_ids": [],
+    "incorrect_verified_case_ids": [],
+    "needs_review": 32,
+    "rejected": 0,
+    "verified": 21,
+    "verified_accuracy": 1.0
+  }
+}

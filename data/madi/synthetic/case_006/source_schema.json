@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_006",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "staff_total",
+      "datatype": "number",
+      "description": "Employees in Canadian operations",
+      "unit": "people",
+      "scope": "Canada",
+      "aggregation": "same grain",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

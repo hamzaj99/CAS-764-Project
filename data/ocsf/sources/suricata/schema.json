@@ -1,0 +1,133 @@
+{
+  "dataset": "suricata",
+  "format": "EVE JSON flow events",
+  "version": "Suricata 8.0.8 documentation",
+  "fields": [
+    {
+      "name": "timestamp",
+      "datatype": "string",
+      "description": "Timestamp of the EVE event record.",
+      "unit": "ISO 8601 timestamp",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow_id",
+      "datatype": "integer",
+      "description": "ID correlating EVE records of the same flow.",
+      "unit": "identifier",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "event_type",
+      "datatype": "string",
+      "description": "EVE event kind; flow records use flow.",
+      "unit": "event type",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "src_ip",
+      "datatype": "string",
+      "description": "Source IP address of the EVE flow record.",
+      "unit": "IP address",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "src_port",
+      "datatype": "integer",
+      "description": "Source transport port of the EVE flow record.",
+      "unit": "port",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "dest_ip",
+      "datatype": "string",
+      "description": "Destination IP address of the EVE flow record.",
+      "unit": "IP address",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "dest_port",
+      "datatype": "integer",
+      "description": "Destination transport port of the EVE flow record.",
+      "unit": "port",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "proto",
+      "datatype": "string",
+      "description": "Network protocol name in the EVE record.",
+      "unit": "protocol label",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "app_proto",
+      "datatype": "string",
+      "description": "Detected application protocol name.",
+      "unit": "protocol label",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.start",
+      "datatype": "string",
+      "description": "Date and time of flow start.",
+      "unit": "ISO 8601 timestamp",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.end",
+      "datatype": "string",
+      "description": "Date and time of flow end, last seen packet.",
+      "unit": "ISO 8601 timestamp",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.age",
+      "datatype": "integer",
+      "description": "Duration of the flow as reported in the EVE record.",
+      "unit": "seconds in documented example",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.pkts_toserver",
+      "datatype": "integer",
+      "description": "Total packets to server, including bypassed packets.",
+      "unit": "packets",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.pkts_toclient",
+      "datatype": "integer",
+      "description": "Total packets to client.",
+      "unit": "packets",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.bytes_toserver",
+      "datatype": "integer",
+      "description": "Total byte count to server; documentation does not specify protocol-layer counting basis.",
+      "unit": "bytes; layer unspecified",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.bytes_toclient",
+      "datatype": "integer",
+      "description": "Total byte count to client; documentation does not specify protocol-layer counting basis.",
+      "unit": "bytes; layer unspecified",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.state",
+      "datatype": "string",
+      "description": "Flow state, including new, established, closed, bypassed.",
+      "unit": "Suricata state",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    },
+    {
+      "name": "flow.reason",
+      "datatype": "string",
+      "description": "Mechanism ending the flow, including timeout, forced, shutdown.",
+      "unit": "Suricata reason",
+      "reference": "https://docs.suricata.io/en/suricata-8.0.8/output/eve/eve-json-format.html"
+    }
+  ]
+}

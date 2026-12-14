@@ -1,0 +1,20 @@
+{
+  "case_id": "case_021",
+  "compatibility_label": "Incompatible",
+  "mismatch_type": "scope",
+  "source_concept": "company assets",
+  "target_concept": "company assets",
+  "reason": "The source is a lossy summary of the required target value. Missing: Division breakdown",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [
+    "Division breakdown"
+  ],
+  "evidence_supporting_label": [
+    "Assets summed across every division; division detail was discarded.",
+    "Assets of the consumer division only.",
+    "source columns: company, total_assets"
+  ],
+  "gold_target_omission_reason": "No single defensible target output follows from the available source evidence."
+}

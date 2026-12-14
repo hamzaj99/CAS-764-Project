@@ -1,0 +1,27 @@
+{
+  "by_class": {
+    "Direct": {
+      "needs_review": 2,
+      "verified": 7
+    },
+    "Incompatible": {
+      "needs_review": 7,
+      "verified": 7
+    },
+    "Repairable": {
+      "needs_review": 1,
+      "verified": 5
+    },
+    "Uncertain": {}
+  },
+  "dataset": "ocsf",
+  "excluded_invalid_outputs": [],
+  "model": "qwen3.8-flash",
+  "note": "Development verification only; no gold labels or inference used.",
+  "status_counts": {
+    "needs_review": 10,
+    "rejected": 0,
+    "verified": 19
+  },
+  "total": 29
+}

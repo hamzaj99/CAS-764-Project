@@ -1,0 +1,23 @@
+{
+  "case_id": "case_010",
+  "compatibility_label": "Repairable",
+  "mismatch_type": "unit",
+  "source_concept": "company assets",
+  "target_concept": "company assets",
+  "reason": "Published scale is billion USD; target uses USD.",
+  "repair_required": true,
+  "repair_type": "unit",
+  "gold_repair": {
+    "sql": "SELECT company, CAST(ROUND(book_assets * 1000000000) AS INTEGER) AS assets FROM source ORDER BY company"
+  },
+  "required_source_information": [
+    "company",
+    "book_assets"
+  ],
+  "evidence_supporting_label": [
+    "Company assets reported in billion USD for fiscal 2013.",
+    "Company assets in USD for fiscal 2013.",
+    "source columns: company, book_assets"
+  ],
+  "gold_target_omission_reason": null
+}

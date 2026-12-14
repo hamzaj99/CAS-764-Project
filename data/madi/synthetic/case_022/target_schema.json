@@ -1,0 +1,20 @@
+{
+  "dataset": "mediated_company_profile",
+  "description": "Target company records for the stated reporting period and population.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company identifier in the output."
+    },
+    {
+      "name": "revenue",
+      "datatype": "number",
+      "description": "Revenue for quarter 1 of fiscal 2013.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "finer result",
+      "temporal_interpretation": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "dataset": "company_profile_extract_030",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "period_sales",
+      "datatype": "number",
+      "description": "Sales total for each reporting period; period boundaries were not retained.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

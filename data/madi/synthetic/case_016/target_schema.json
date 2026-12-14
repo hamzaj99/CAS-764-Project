@@ -1,0 +1,25 @@
+{
+  "dataset": "mediated_company_profile",
+  "description": "Target company records for the stated reporting period and population.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company identifier in the output."
+    },
+    {
+      "name": "year",
+      "datatype": "integer",
+      "description": "Fiscal year of the annual output."
+    },
+    {
+      "name": "revenue",
+      "datatype": "number",
+      "description": "Total company revenue in USD for fiscal 2013 across all regions.",
+      "unit": "USD",
+      "scope": "",
+      "aggregation": "annual total",
+      "temporal_interpretation": ""
+    }
+  ]
+}

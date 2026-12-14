@@ -1,0 +1,18 @@
+{
+  "case_id": "case_002",
+  "compatibility_label": "Direct",
+  "mismatch_type": "unit",
+  "source_concept": "company assets",
+  "target_concept": "company assets",
+  "reason": "Source and target descriptions specify the same unit, scope, period and grain.",
+  "repair_required": false,
+  "repair_type": "none",
+  "gold_repair": null,
+  "required_source_information": [],
+  "evidence_supporting_label": [
+    "Total company assets at fiscal close",
+    "Total company assets at fiscal close",
+    "source columns: company, asset_value"
+  ],
+  "gold_target_omission_reason": null
+}

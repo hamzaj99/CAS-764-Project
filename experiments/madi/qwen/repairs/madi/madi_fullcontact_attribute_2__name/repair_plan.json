@@ -1,0 +1,184 @@
+{
+  "mapping": {
+    "source_attribute": "Attribute_2",
+    "target_attribute": "name"
+  },
+  "operations": [
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "Attribute_2",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Inc (DEL)",
+      "replacement": null,
+      "reason": "Remove the evidenced trailing legal suffix and its associated qualifier together, preserving the company name.",
+      "evidence_paths": [
+        "source.representative_rows[3].values.Attribute_2",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " (Pte) Ltd",
+      "replacement": null,
+      "reason": "Remove the evidenced compound legal ending before processing individual suffixes.",
+      "evidence_paths": [
+        "source.representative_rows[5].values.Attribute_2",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Inc.",
+      "replacement": null,
+      "reason": "Remove the evidenced punctuated legal suffix with its separating space.",
+      "evidence_paths": [
+        "source.representative_values[2]",
+        "source.contradiction_signals[0]",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Ltd.",
+      "replacement": null,
+      "reason": "Remove the punctuated legal suffix evidenced in Wix.com Ltd.",
+      "evidence_paths": [
+        "source.statistics.most_frequent[4].value",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Ltd",
+      "replacement": null,
+      "reason": "Remove the target-excluded trailing legal token with its separating space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description",
+        "source.representative_rows[5].values.Attribute_2"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Inc",
+      "replacement": null,
+      "reason": "Remove the target-excluded trailing legal token with its separating space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description",
+        "source.representative_rows[3].values.Attribute_2"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Corp",
+      "replacement": null,
+      "reason": "Remove the explicitly excluded legal token only at the end of a name and with a preceding space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " LLC",
+      "replacement": null,
+      "reason": "Remove the explicitly excluded legal token only at the end of a name and with a preceding space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " SE",
+      "replacement": null,
+      "reason": "Remove the explicitly excluded legal token only at the end of a name and with a preceding space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " GmbH",
+      "replacement": null,
+      "reason": "Remove the explicitly excluded legal token only at the end of a name and with a preceding space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " AG",
+      "replacement": null,
+      "reason": "Remove the explicitly excluded legal token only at the end of a name and with a preceding space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " SARL",
+      "replacement": null,
+      "reason": "Remove the explicitly excluded legal token only at the end of a name and with a preceding space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " SAS",
+      "replacement": null,
+      "reason": "Remove the explicitly excluded legal token only at the end of a name and with a preceding space.",
+      "evidence_paths": [
+        "target.attribute_metadata.description"
+      ]
+    }
+  ]
+}

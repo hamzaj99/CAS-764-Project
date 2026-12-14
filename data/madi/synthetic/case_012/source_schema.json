@@ -1,0 +1,36 @@
+{
+  "dataset": "company_profile_extract_012",
+  "description": "Controlled company-data integration extract inspired by the Companies/base schemas.",
+  "attributes": [
+    {
+      "name": "company",
+      "datatype": "string",
+      "description": "Company name as recorded in the source export.",
+      "unit": "string",
+      "scope": "company",
+      "aggregation": "identifier",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "market",
+      "datatype": "string",
+      "description": "Market category represented by the record.",
+      "unit": "string",
+      "scope": "",
+      "aggregation": "category key",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    },
+    {
+      "name": "sales_amount",
+      "datatype": "number",
+      "description": "Fiscal 2013 company revenue for the market named in each row; each market appears once per company.",
+      "unit": "USD",
+      "scope": "per market",
+      "aggregation": "",
+      "temporal_interpretation": "",
+      "qualifiers": ""
+    }
+  ]
+}

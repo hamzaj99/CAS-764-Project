@@ -1,0 +1,108 @@
+{
+  "mapping": {
+    "source_attribute": "Attribute_2",
+    "target_attribute": "name"
+  },
+  "operations": [
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "Attribute_2",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " (Pte) Ltd",
+      "replacement": null,
+      "reason": "Remove the evidenced compound legal suffix before processing shorter suffixes, preserving the rest of the name.",
+      "evidence_paths": [
+        "source.representative_rows",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Inc.",
+      "replacement": null,
+      "reason": "Remove the observed legal suffix with its punctuation and separating space.",
+      "evidence_paths": [
+        "source.representative_values",
+        "source.contradiction_signals",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Ltd.",
+      "replacement": null,
+      "reason": "Normalize names such as Wix.com Ltd. while preserving punctuation within the company name.",
+      "evidence_paths": [
+        "source.statistics.most_frequent",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Inc",
+      "replacement": null,
+      "reason": "Remove the explicitly identified legal form when it occurs at the end of a name.",
+      "evidence_paths": [
+        "source.representative_rows",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "remove_suffix",
+      "argument": " Ltd",
+      "replacement": null,
+      "reason": "Remove the explicitly identified legal form after the compound suffix has been handled.",
+      "evidence_paths": [
+        "source.representative_rows",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "replace_exact",
+      "argument": "CIT Group Inc (DEL)",
+      "replacement": "CIT Group (DEL)",
+      "reason": "Remove the legal form before the evidenced retained annotation using an exact replacement that preserves other name content.",
+      "evidence_paths": [
+        "source.representative_rows",
+        "target.attribute_metadata.description"
+      ]
+    },
+    {
+      "operation": "representation_normalization",
+      "repair_step_index": 0,
+      "input_column": "name",
+      "output_column": "name",
+      "method": "trim_whitespace",
+      "argument": null,
+      "replacement": null,
+      "reason": "Trim resulting boundary whitespace as required by the frozen repair step.",
+      "evidence_paths": [
+        "source.representative_rows",
+        "source.representative_values",
+        "target.attribute_metadata.description"
+      ]
+    }
+  ]
+}
